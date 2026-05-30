@@ -1,0 +1,62 @@
+<div class="create-dialog">
+
+  <!-- Header -->
+  <div class="dialog-header">
+    <div class="header-icon">
+      <mat-icon>add_circle</mat-icon>
+    </div>
+    <div>
+      <h2 class="dialog-title">Create New Project</h2>
+      <p class="dialog-subtitle">
+        You'll get an SDK key to integrate with your app
+      </p>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="dialog-form">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Project Name</mat-label>
+      <mat-icon matPrefix>folder</mat-icon>
+      <input
+        matInput
+        formControlName="name"
+        placeholder="e.g. My Spring App"
+        autocomplete="off"/>
+      <mat-error>{{ getError('name') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description (optional)</mat-label>
+      <mat-icon matPrefix>description</mat-icon>
+      <textarea
+        matInput
+        formControlName="description"
+        placeholder="Brief description of this project"
+        rows="3" class="text-area">
+      </textarea>
+    </mat-form-field>
+
+    <!-- Actions -->
+    <div class="dialog-actions">
+      <button
+        mat-stroked-button
+        type="button"
+        (click)="onCancel()">
+        Cancel
+      </button>
+      <button
+        mat-flat-button
+        type="submit"
+        class="btn-submit"
+        [disabled]="loading">
+        <mat-spinner *ngIf="loading" diameter="18"></mat-spinner>
+        <mat-icon *ngIf="!loading">add</mat-icon>
+        <span>{{ loading ? 'Creating...' : 'Create Project' }}</span>
+      </button>
+    </div>
+
+  </form>
+
+</div>

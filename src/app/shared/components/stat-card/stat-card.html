@@ -1,0 +1,34 @@
+<div class="stat-card" [ngClass]="color" [attr.data-loading]="loading">
+
+  <!-- Loading shimmer -->
+  <ng-container *ngIf="loading; else cardContent">
+    <div class="shimmer shimmer-icon"></div>
+    <div class="shimmer shimmer-value"></div>
+    <div class="shimmer shimmer-title"></div>
+  </ng-container>
+
+  <!-- Content -->
+  <ng-template #cardContent>
+
+    <div class="card-top">
+      <div class="icon-wrap">
+        <mat-icon>{{ icon }}</mat-icon>
+      </div>
+
+      <!-- Trend indicator -->
+      <div
+        *ngIf="trend !== null"
+        class="trend"
+        [class.up]="trend >= 0"
+        [class.down]="trend < 0">
+        <mat-icon>{{ trend >= 0 ? 'trending_up' : 'trending_down' }}</mat-icon>
+        <span>{{ trend | number:'1.0-1' }}%</span>
+      </div>
+    </div>
+
+    <div class="card-value">{{ value }}</div>
+    <div class="card-title">{{ title }}</div>
+    <div class="card-subtitle" *ngIf="subtitle">{{ subtitle }}</div>
+
+  </ng-template>
+</div>

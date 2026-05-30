@@ -1,0 +1,4 @@
+<span class="badge" [ngClass]="getClass()">
+  <mat-icon *ngIf="getIcon()" class="badge-icon">{{ getIcon() }}</mat-icon>
+  {{ label | titlecase }}
+</span>

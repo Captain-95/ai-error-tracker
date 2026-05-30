@@ -1,0 +1,99 @@
+<div class="sidebar">
+
+  <!-- ===== LOGO ===== -->
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <mat-icon>bug_report</mat-icon>
+    </div>
+    <div class="logo-text">
+      <span class="logo-title gradient-text">ErrorTracker</span>
+      <span class="logo-subtitle">AI Powered</span>
+    </div>
+  </div>
+
+  <mat-divider class="sidebar-divider"></mat-divider>
+
+  <!-- ===== MAIN NAV ===== -->
+  <div class="nav-section">
+    <span class="nav-label">Main Menu</span>
+    <nav class="nav-list">
+      <a
+        *ngFor="let item of mainNavItems"
+        class="nav-item"
+        [class.active]="isActive(item.route)"
+        [routerLink]="item.route"
+        matRipple>
+        <mat-icon class="nav-icon">{{ item.icon }}</mat-icon>
+        <span class="nav-text">{{ item.label }}</span>
+        <span *ngIf="item.badge" class="nav-badge">{{ item.badge }}</span>
+      </a>
+    </nav>
+  </div>
+
+  <mat-divider class="sidebar-divider"></mat-divider>
+
+  <!-- ===== PROJECTS ===== -->
+  <div class="nav-section projects-section">
+    <div class="nav-label-row">
+      <span class="nav-label">Projects</span>
+      <button
+        mat-icon-button
+        class="add-btn"
+        routerLink="/projects"
+        matTooltip="Manage Projects">
+        <mat-icon>add</mat-icon>
+      </button>
+    </div>
+
+    <div class="projects-list">
+      <div
+        *ngFor="let project of projects"
+        class="project-item"
+        [class.active]="isActive('/errors/' + project.id)"
+        (click)="navigateToErrors(project.id)"
+        matRipple>
+        <div class="project-dot"
+          [style.background]="project.unresolvedErrors > 0 ? '#ef4444' : '#10b981'">
+        </div>
+        <span class="project-name text-truncate">{{ project.name }}</span>
+        <span *ngIf="project.unresolvedErrors > 0" class="project-errors">
+          {{ project.unresolvedErrors }}
+        </span>
+      </div>
+
+      <!-- Empty state -->
+      <div *ngIf="projects.length === 0" class="no-projects">
+        <mat-icon>folder_open</mat-icon>
+        <span>No projects yet</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== USER PROFILE (bottom) ===== -->
+  <div class="sidebar-footer">
+    <mat-divider class="sidebar-divider"></mat-divider>
+
+    <div
+      class="user-profile"
+      *ngIf="currentUser$ | async as user"
+      [matMenuTriggerFor]="userMenu"
+      matRipple>
+      <div class="user-avatar">
+        {{ user.name.charAt(0).toUpperCase() }}
+      </div>
+      <div class="user-info">
+        <span class="user-name text-truncate">{{ user.name }}</span>
+        <span class="user-email text-truncate">{{ user.email }}</span>
+      </div>
+      <mat-icon class="user-chevron">expand_less</mat-icon>
+    </div>
+
+    <mat-menu #userMenu="matMenu" class="user-menu">
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+
+  </div>
+</div>

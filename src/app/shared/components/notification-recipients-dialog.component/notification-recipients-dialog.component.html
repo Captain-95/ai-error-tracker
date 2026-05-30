@@ -1,0 +1,112 @@
+<div class="recipient-dialog">
+
+  <!-- HEADER -->
+  <div class="dialog-header">
+
+    <div class="header-left">
+
+      <div class="icon-wrap">
+        <mat-icon>notifications_active</mat-icon>
+      </div>
+
+      <div>
+        <h2 class="dialog-title">
+          Notification Recipients
+        </h2>
+
+        <p class="dialog-subtitle">
+          Configure project-specific email recipients
+        </p>
+      </div>
+
+    </div>
+
+    <button
+      mat-icon-button
+      (click)="close()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+
+  </div>
+
+  <!-- BODY -->
+  <div class="dialog-body">
+
+    <!-- INPUT -->
+    <mat-form-field
+      appearance="outline"
+      class="email-field"
+    >
+
+      <mat-label class="email-label">Email Address</mat-label>
+
+      <input
+        matInput
+        [(ngModel)]="email"
+        placeholder="Enter email and press Enter"
+        (keydown.enter)="onEnter($event)"
+      >
+
+      <button
+        mat-icon-button
+        matSuffix
+        (click)="addRecipient()"
+      >
+        <mat-icon>add</mat-icon>
+      </button>
+
+    </mat-form-field>
+
+    <!-- CHIP LIST -->
+    <div class="recipient-list">
+
+      <mat-chip
+        *ngFor="let recipient of recipients"
+        class="recipient-chip"
+        >
+
+        <div class="chip-content">
+
+          <div class="chip-left">
+            <mat-icon>mail</mat-icon>
+            <span>{{ recipient }}</span>
+          </div>
+
+          <button
+            mat-icon-button
+            class="remove-btn"
+            (click)="removeRecipient(recipient)"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+
+        </div>
+
+      </mat-chip>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="dialog-footer">
+
+    <button
+      mat-stroked-button
+      (click)="close()"
+    >
+      Close
+    </button>
+
+    <button
+      mat-flat-button
+      class="submit-btn"
+      (click)="submit()"
+    >
+      Submit
+    </button>
+
+  </div>
+
+</div>

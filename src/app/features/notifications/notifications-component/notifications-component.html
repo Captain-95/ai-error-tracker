@@ -1,0 +1,199 @@
+<div class="notifications-page fade-in">
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Notifications</h1>
+
+      <p class="page-subtitle">Recent error alerts and notification activity</p>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <!-- Left -->
+    <div class="toolbar-left">
+      <!-- Bookmark Filter -->
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label> Bookmark </mat-label>
+
+        <mat-select [(value)]="bookmarkFilter" (selectionChange)="onBookmarkFilterChange()">
+          <mat-option value="all"> All </mat-option>
+          <mat-option value="bookmarked"> Bookmarked </mat-option>
+          <mat-option value="unbookmarked"> Unbookmarked </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Read Filter -->
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label> Read Status </mat-label>
+
+        <mat-select [(value)]="readFilter">
+          <mat-option value="all"> All </mat-option>
+
+          <mat-option value="read"> Read </mat-option>
+
+          <mat-option value="unread"> Unread </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <!-- Right -->
+    <div class="toolbar-right">
+      <!-- Select All -->
+      <mat-checkbox
+        [(ngModel)]="selectAll"
+        matTooltip="Select all notifications"
+        (change)="toggleSelectAll($event.checked)"
+      >
+      </mat-checkbox>
+
+      <!-- Delete -->
+      <button
+        mat-icon-button
+        class="delete-btn"
+        matTooltip="Delete selected notifications"
+        (click)="deleteSelected()"
+      >
+        <mat-icon> delete_outline </mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Recent / Old -->
+  <mat-tab-group mat-stretch-tabs="false" (selectedIndexChange)="onTabChange($event)">
+
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <span class="custom-tab-label"> Recent </span>
+      </ng-template>
+    </mat-tab>
+
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <span class="custom-tab-label"> Old </span>
+      </ng-template>
+    </mat-tab>
+    
+  </mat-tab-group>
+
+  <!-- Notifications -->
+<div class="notifications-scroll">
+  <div class="notifications-list">
+    <div
+      *ngFor="let notification of paginatedNotifications"
+      class="notification-card"
+      [class.unread]="!notification.read"
+      [class.read]="notification.read"
+    >
+      <!-- Top -->
+      <div class="notification-top">
+        <!-- Date -->
+        <div class="notification-date">
+          {{ notification.sentAt | date: 'MMM d' }}
+
+          <span class="time">
+            {{ notification.sentAt | date: 'hh:mm a' }}
+          </span>
+        </div>
+
+        <!-- Divider -->
+        <div class="vertical-divider"></div>
+
+        <!-- Content -->
+        <div class="notification-content">
+          <div class="project-name">
+            {{ notification.projectName }}
+          </div>
+
+          <div class="error-title">
+            {{ notification.errorType }}
+          </div>
+
+          <!-- Expand -->
+          <button mat-button class="expand-btn" (click)="toggle(notification)">
+            <mat-icon class="expand-icon" [class.rotate]="notification.expanded">
+              keyboard_arrow_down
+            </mat-icon>
+
+            {{ notification.expanded ? 'Hide Details' : 'Click to view details' }}
+          </button>
+        </div>
+
+        <!-- Actions -->
+        <div class="notification-actions">
+          <!-- Checkbox -->
+          <mat-checkbox [(ngModel)]="notification.selected"> </mat-checkbox>
+
+          <!-- Bookmark -->
+          <button
+            mat-icon-button
+            [class.bookmarked]="notification.bookmarked"
+            (click)="toggleBookmark(notification)"
+            [matTooltip]="notification.bookmarked ? 'Unbookmark' : 'Bookmark'"
+          >
+            <mat-icon>
+              {{ notification.bookmarked ? 'bookmark' : 'bookmark_border' }}
+            </mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expand -->
+      <div *ngIf="notification.expanded" class="expanded-section">
+        <!-- To -->
+        <div class="recipient-row">
+          <span class="label"> To: </span>
+
+          {{ notification.recipients.join(', ') }}
+        </div>
+
+        <!-- Table -->
+        <div class="error-table">
+          <div class="table-row">
+            <div class="table-label">Error Type</div>
+
+            <div class="table-value">
+              {{ notification.errorType }}
+            </div>
+          </div>
+
+          <div class="table-row">
+            <div class="table-label">Class</div>
+
+            <div class="table-value">
+              {{ notification.className }}
+            </div>
+          </div>
+
+          <div class="table-row">
+            <div class="table-label">Method</div>
+
+            <div class="table-value">
+              {{ notification.methodName }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="notification-footer">
+          <button mat-flat-button class="view-btn" (click)="viewDetails(notification)">
+            <mat-icon> open_in_new </mat-icon>
+
+            View Details
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Pagination -->
+  <mat-paginator
+    *ngIf="filteredNotifications.length >= 10"
+    [length]="filteredNotifications.length"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="[10, 20, 50]"
+    (page)="onPageChange($event)"
+  >
+  </mat-paginator>
+</div>

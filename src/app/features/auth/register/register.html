@@ -1,0 +1,126 @@
+<div class="auth-wrapper">
+
+  <!-- Left Panel -->
+  <div class="auth-left">
+    <div class="brand-content">
+
+      <div class="brand-logo">
+        <mat-icon>bug_report</mat-icon>
+      </div>
+
+      <h1 class="brand-title gradient-text">Start Tracking Errors</h1>
+      <p class="brand-subtitle">
+        Create your free account and integrate with
+        any project in minutes using our lightweight SDK.
+      </p>
+
+      <div class="steps-list">
+        <div class="step-item" *ngFor="let step of steps; let i = index">
+          <div class="step-number">{{ i + 1 }}</div>
+          <div class="step-text">
+            <strong>{{ step.title }}</strong>
+            <span>{{ step.desc }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="auth-right">
+    <div class="auth-card fade-in-up">
+
+      <div class="auth-header">
+        <h2>Create account</h2>
+        <p>Start monitoring errors for free</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form">
+
+        <!-- Name -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Full name</mat-label>
+          <mat-icon matPrefix>person</mat-icon>
+          <input
+            matInput
+            formControlName="name"
+            placeholder="John Doe"
+            autocomplete="name"/>
+          <mat-error>{{ getError('name') }}</mat-error>
+        </mat-form-field>
+
+        <!-- Email -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email address</mat-label>
+          <mat-icon matPrefix>email</mat-icon>
+          <input
+            matInput
+            type="email"
+            formControlName="email"
+            placeholder="you@example.com"
+            autocomplete="email"/>
+          <mat-error>{{ getError('email') }}</mat-error>
+        </mat-form-field>
+
+        <!-- Password -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input
+            matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            formControlName="password"
+            placeholder="Min 8 characters"
+            autocomplete="new-password"/>
+          <button
+            mat-icon-button matSuffix type="button"
+            (click)="hidePassword = !hidePassword">
+            <mat-icon>
+              {{ hidePassword ? 'visibility_off' : 'visibility' }}
+            </mat-icon>
+          </button>
+          <mat-error>{{ getError('password') }}</mat-error>
+        </mat-form-field>
+
+        <!-- Confirm Password -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Confirm password</mat-label>
+          <mat-icon matPrefix>lock_outline</mat-icon>
+          <input
+            matInput
+            [type]="hideConfirm ? 'password' : 'text'"
+            formControlName="confirmPassword"
+            placeholder="Repeat password"
+            autocomplete="new-password"/>
+          <button
+            mat-icon-button matSuffix type="button"
+            (click)="hideConfirm = !hideConfirm">
+            <mat-icon>
+              {{ hideConfirm ? 'visibility_off' : 'visibility' }}
+            </mat-icon>
+          </button>
+          <mat-error>{{ getConfirmError() }}</mat-error>
+        </mat-form-field>
+
+        <!-- Submit -->
+        <button
+          mat-flat-button
+          type="submit"
+          class="submit-btn"
+          [disabled]="loading">
+          <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+          <span *ngIf="!loading">Create Account</span>
+        </button>
+
+      </form>
+
+      <div class="auth-footer">
+        <span>Already have an account?</span>
+        <a routerLink="/auth/login">Sign in</a>
+      </div>
+
+    </div>
+  </div>
+
+</div>

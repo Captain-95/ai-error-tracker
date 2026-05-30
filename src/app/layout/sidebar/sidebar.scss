@@ -1,0 +1,291 @@
+@use 'styles/variables' as vars;
+
+.sidebar {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+// ===== LOGO =====
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: vars.$spacing-sm;
+  padding: vars.$spacing-lg vars.$spacing-md;
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, vars.$primary, vars.$accent);
+    border-radius: vars.$radius-md;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: vars.$shadow-glow;
+
+    mat-icon {
+      color: white;
+      font-size: 22px;
+    }
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+
+    .logo-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .logo-subtitle {
+      font-size: 10px;
+      color: vars.$text-muted;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+  }
+}
+
+// ===== DIVIDER =====
+.sidebar-divider {
+  border-color: vars.$bg-border !important;
+  margin: 0 !important;
+}
+
+// ===== NAV SECTION =====
+.nav-section {
+  padding: vars.$spacing-md vars.$spacing-sm;
+
+  &.projects-section {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.nav-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: vars.$text-muted;
+  padding: 0 vars.$spacing-sm;
+  display: block;
+  margin-bottom: vars.$spacing-sm;
+}
+
+.nav-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 vars.$spacing-sm;
+  margin-bottom: vars.$spacing-sm;
+
+  .add-btn {
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    color: vars.$text-muted;
+
+    &:hover { color: vars.$primary-light; }
+
+    mat-icon { font-size: 16px; }
+  }
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: vars.$spacing-sm;
+  padding: 10px vars.$spacing-sm;
+  border-radius: vars.$radius-md;
+  cursor: pointer;
+  text-decoration: none;
+  color: vars.$text-secondary;
+  transition: all vars.$transition-fast;
+  position: relative;
+
+  &:hover {
+    background: vars.$bg-tertiary;
+    color: vars.$text-primary;
+  }
+
+  &.active {
+    background: rgba(99, 102, 241, 0.15);
+    color: vars.$primary-light;
+
+    .nav-icon { color: vars.$primary-light; }
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 20px;
+      background: vars.$primary;
+      border-radius: 0 vars.$radius-sm vars.$radius-sm 0;
+    }
+  }
+
+  .nav-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    color: vars.$text-muted;
+    transition: color vars.$transition-fast;
+  }
+
+  .nav-text {
+    font-size: 14px;
+    font-weight: 500;
+    flex: 1;
+  }
+
+  .nav-badge {
+    background: vars.$primary;
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: vars.$radius-full;
+    min-width: 18px;
+    text-align: center;
+  }
+}
+
+// ===== PROJECTS LIST =====
+.projects-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.project-item {
+  display: flex;
+  align-items: center;
+  gap: vars.$spacing-sm;
+  padding: 8px vars.$spacing-sm;
+  border-radius: vars.$radius-md;
+  cursor: pointer;
+  color: vars.$text-secondary;
+  transition: all vars.$transition-fast;
+
+  &:hover {
+    background: vars.$bg-tertiary;
+    color: vars.$text-primary;
+  }
+
+  &.active {
+    background: rgba(99, 102, 241, 0.15);
+    color: vars.$primary-light;
+  }
+
+  .project-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .project-name {
+    font-size: 13px;
+    font-weight: 500;
+    flex: 1;
+    max-width: 150px;
+  }
+
+  .project-errors {
+    background: rgba(239, 68, 68, 0.2);
+    color: vars.$danger;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: vars.$radius-full;
+    min-width: 18px;
+    text-align: center;
+  }
+}
+
+.no-projects {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: vars.$spacing-xs;
+  padding: vars.$spacing-lg vars.$spacing-sm;
+  color: vars.$text-muted;
+  font-size: 12px;
+
+  mat-icon { font-size: 28px; opacity: 0.5; }
+}
+
+// ===== FOOTER =====
+.sidebar-footer {
+  margin-top: auto;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: vars.$spacing-sm;
+  padding: vars.$spacing-md;
+  cursor: pointer;
+  transition: background vars.$transition-fast;
+  border-radius: vars.$radius-md;
+  margin: vars.$spacing-sm;
+
+  &:hover {
+    background: vars.$bg-tertiary;
+  }
+
+  .user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, vars.$primary, vars.$accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .user-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: vars.$text-primary;
+    }
+
+    .user-email {
+      font-size: 11px;
+      color: vars.$text-muted;
+    }
+  }
+
+  .user-chevron {
+    color: vars.$text-muted;
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,97 @@
+<div class="auth-wrapper">
+
+  <!-- Left Panel — Branding -->
+  <div class="auth-left">
+    <div class="brand-content">
+
+      <div class="brand-logo">
+        <mat-icon>bug_report</mat-icon>
+      </div>
+
+      <h1 class="brand-title gradient-text">AI Error Tracker</h1>
+      <p class="brand-subtitle">
+        Intelligent error monitoring powered by AI.
+        Detect, analyze and resolve issues faster than ever.
+      </p>
+
+      <div class="brand-features">
+        <div class="feature-item" *ngFor="let f of features">
+          <div class="feature-icon">
+            <mat-icon>{{ f.icon }}</mat-icon>
+          </div>
+          <div class="feature-text">
+            <strong>{{ f.title }}</strong>
+            <span>{{ f.desc }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Right Panel — Form -->
+  <div class="auth-right">
+    <div class="auth-card fade-in-up">
+
+      <div class="auth-header">
+        <h2>Welcome back</h2>
+        <p>Sign in to your account</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form">
+
+        <!-- Email -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email address</mat-label>
+          <mat-icon matPrefix>email</mat-icon>
+          <input
+            matInput
+            type="email"
+            formControlName="email"
+            placeholder="you@example.com"
+            autocomplete="email"/>
+          <mat-error>{{ getError('email') }}</mat-error>
+        </mat-form-field>
+
+        <!-- Password -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input
+            matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            formControlName="password"
+            placeholder="Min 8 characters"
+            autocomplete="current-password"/>
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="hidePassword = !hidePassword">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error>{{ getError('password') }}</mat-error>
+        </mat-form-field>
+
+        <!-- Submit -->
+        <button
+          mat-flat-button
+          type="submit"
+          class="submit-btn"
+          [disabled]="loading">
+          <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+          <span *ngIf="!loading">Sign In</span>
+        </button>
+
+      </form>
+
+      <!-- Footer -->
+      <div class="auth-footer">
+        <span>Don't have an account?</span>
+        <a routerLink="/auth/register">Create one</a>
+      </div>
+
+    </div>
+  </div>
+
+</div>

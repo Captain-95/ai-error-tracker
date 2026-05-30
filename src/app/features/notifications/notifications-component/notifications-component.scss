@@ -1,0 +1,380 @@
+@use 'styles/variables' as vars;
+
+.notifications-page {
+  padding: vars.$spacing-lg;
+  color: vars.$text-primary;
+}
+
+.page-header {
+  margin-bottom: vars.$spacing-xl;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: vars.$text-primary;
+}
+
+.page-subtitle {
+  margin-top: 4px;
+  color: vars.$text-secondary;
+  font-size: 14px;
+}
+
+/* Toolbar */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: vars.$spacing-md;
+
+  padding: vars.$spacing-md vars.$spacing-lg;
+
+  background: vars.$bg-secondary;
+
+  border: 1px solid vars.$bg-border;
+
+  border-radius: vars.$radius-lg;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: vars.$spacing-md;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: vars.$spacing-sm;
+}
+
+.section-toggle-wrap {
+  margin-bottom: vars.$spacing-lg;
+}
+
+/* Filters */
+
+.filter-field {
+  width: 180px;
+
+  ::ng-deep {
+
+    .mat-mdc-text-field-wrapper {
+      background: vars.$bg-tertiary;
+    }
+
+    .mdc-floating-label,
+    .mat-mdc-select-value,
+    .mat-mdc-select-arrow {
+      color: vars.$text-primary !important;
+    }
+
+    .mdc-notched-outline * {
+      border-color: vars.$bg-border !important;
+    }
+  }
+}
+
+/* Notification List */
+
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$spacing-md;
+  margin-top: vars.$spacing-lg;
+}
+
+/* Card */
+
+.notification-card {
+  background: vars.$bg-secondary;
+
+  border: 1px solid vars.$bg-border;
+
+  border-radius: vars.$radius-lg;
+
+  overflow: hidden;
+
+  box-shadow: vars.$shadow-md;
+
+  transition: all vars.$transition-normal;
+
+  &:hover {
+    transform: translateY(-2px);
+
+    box-shadow: vars.$shadow-lg;
+
+    border-color: rgba(99, 102, 241, 0.3);
+  }
+}
+
+/* Read / Unread */
+
+.notification-card.unread {
+  background: #161b26;
+
+  border-left: 3px solid #6366f1;
+}
+
+.notification-card.read {
+  opacity: 0.82;
+}
+
+/* Top */
+
+.notification-top {
+  display: flex;
+  align-items: center;
+
+  padding: vars.$spacing-lg;
+}
+
+.notification-date {
+  width: 90px;
+
+  text-align: center;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  color: vars.$text-muted;
+
+  .time {
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 11px;
+
+    opacity: 0.7;
+  }
+}
+
+.vertical-divider {
+  width: 1px;
+
+  align-self: stretch;
+
+  background: vars.$bg-border;
+
+  margin: 0 vars.$spacing-lg;
+}
+
+.notification-content {
+  flex: 1;
+}
+
+.project-name {
+  font-size: 16px;
+
+  font-weight: 700;
+
+  color: vars.$text-primary;
+
+  margin-bottom: 4px;
+}
+
+.error-title {
+  font-size: 14px;
+
+  color: vars.$danger;
+
+  font-weight: 500;
+
+  margin-bottom: vars.$spacing-xs;
+}
+
+/* Expand Button */
+
+.expand-btn {
+  padding-left: 0 !important;
+
+  min-width: unset !important;
+
+  color: vars.$primary-light !important;
+
+  font-size: 13px !important;
+}
+
+.expand-icon {
+  transition: transform 0.25s ease;
+}
+
+.expand-icon.rotate {
+  transform: rotate(180deg);
+}
+
+/* Actions */
+
+.notification-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: vars.$spacing-xs;
+
+
+  button {
+
+    &.bookmarked {
+
+      mat-icon {
+        color: vars.$primary !important;
+      }
+    }
+  }
+
+}
+
+/* Expanded */
+
+.expanded-section {
+  border-top: 1px solid vars.$bg-border;
+
+  background: vars.$bg-tertiary;
+
+  padding: vars.$spacing-lg;
+
+  animation: expandFade 0.25s ease;
+}
+
+/* Recipient */
+
+.recipient-row {
+  margin-bottom: vars.$spacing-md;
+
+  color: vars.$text-secondary;
+
+  font-size: 13px;
+
+  .label {
+    font-weight: 600;
+
+    color: vars.$text-primary;
+
+    margin-right: 4px;
+  }
+}
+
+/* Table */
+
+.error-table {
+  border: 1px solid vars.$bg-border;
+
+  border-radius: vars.$radius-md;
+
+  overflow: hidden;
+}
+
+.table-row {
+  display: flex;
+
+  &:not(:last-child) {
+    border-bottom: 1px solid vars.$bg-border;
+  }
+}
+
+.table-label {
+  width: 180px;
+
+  padding: vars.$spacing-sm vars.$spacing-md;
+
+  background: rgba(255,255,255,0.02);
+
+  font-weight: 600;
+
+  color: vars.$text-primary;
+
+  font-size: 13px;
+
+  border-right: 1px solid vars.$bg-border;
+}
+
+.table-value {
+  flex: 1;
+
+  padding: vars.$spacing-sm vars.$spacing-md;
+
+  color: vars.$text-secondary;
+
+  font-size: 13px;
+
+  word-break: break-word;
+}
+
+/* Footer */
+
+.notification-footer {
+  display: flex;
+
+  justify-content: flex-end;
+
+  margin-top: vars.$spacing-lg;
+}
+
+.view-btn {
+  background: linear-gradient(
+    135deg,
+    vars.$primary,
+    vars.$primary-dark
+  ) !important;
+
+  color: white !important;
+
+  border-radius: vars.$radius-md !important;
+}
+
+/* Delete */
+
+.delete-btn {
+  color: vars.$danger !important;
+}
+
+.custom-tab-label{
+    color: vars.$text-primary;
+}
+
+.notification-tabs {
+
+  ::ng-deep .mat-mdc-tab-header::after {
+    border-bottom: none !important;
+    opacity: 0 !important;
+  }
+
+}
+
+// .notifications-scroll {
+
+//   height: calc(100vh - 260px);
+
+//   overflow-y: auto;
+
+//   padding-right: 4px;
+// }
+
+// .notifications-list {
+
+//   display: flex;
+//   flex-direction: column;
+
+//   gap: vars.$spacing-md;
+// }
+
+/* Animation */
+
+@keyframes expandFade {
+
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

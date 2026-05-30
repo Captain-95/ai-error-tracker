@@ -1,0 +1,65 @@
+<div class="topbar">
+  <!-- Left side -->
+  <div class="topbar-left">
+    <button
+      mat-icon-button
+      class="menu-btn"
+      (click)="toggleSidenav.emit()"
+      matTooltip="Toggle sidebar"
+    >
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <div class="page-title-wrap">
+      <h1 class="topbar-title">{{ getPageTitle() }}</h1>
+    </div>
+  </div>
+
+  <!-- Right side -->
+  <div class="topbar-right">
+    <!-- Refresh hint -->
+    <button mat-icon-button matTooltip="Refresh" (click)="$event.preventDefault()">
+      <mat-icon>refresh</mat-icon>
+    </button>
+
+    <!-- Notifications-->
+    <button
+      mat-icon-button
+      matTooltip="Notifications"
+      routerLink="/notifications"
+      routerLinkActive="active-icon"
+    >
+      <mat-icon
+        [matBadge]="unreadCount"
+        [matBadgeHidden]="unreadCount === 0"
+        matBadgeColor="warn"
+        matBadgeSize="medium"
+      >
+        notifications_none
+      </mat-icon>
+    </button>
+
+    <!-- User avatar -->
+    <div
+      class="topbar-avatar"
+      *ngIf="currentUser$ | async as user"
+      [matMenuTriggerFor]="topMenu"
+      matRipple
+      matTooltip="{{ user.name }}"
+    >
+      {{ user.name.charAt(0).toUpperCase() }}
+    </div>
+
+    <mat-menu #topMenu="matMenu">
+      <div class="user-menu-header" *ngIf="currentUser$ | async as user">
+        <strong>{{ user.name }}</strong>
+        <small>{{ user.email }}</small>
+      </div>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        Logout
+      </button>
+    </mat-menu>
+  </div>
+</div>

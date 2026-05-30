@@ -1,0 +1,29 @@
+<div class="layout-wrapper">
+
+  <mat-sidenav-container class="sidenav-container">
+
+    <!-- ===== SIDEBAR ===== -->
+    <mat-sidenav
+      #sidenav
+      [mode]="isMobile ? 'over' : 'side'"
+      [opened]="sidenavOpened"
+      class="app-sidenav">
+      <app-sidebar (toggleSidenav)="toggleSidenav()"></app-sidebar>
+    </mat-sidenav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <mat-sidenav-content class="main-content">
+
+      <!-- Top Bar -->
+      <app-topbar (toggleSidenav)="toggleSidenav()"></app-topbar>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <router-outlet></router-outlet>
+      </div>
+
+    </mat-sidenav-content>
+
+  </mat-sidenav-container>
+
+</div>

@@ -1,0 +1,434 @@
+@use 'styles/variables' as vars;
+
+.projects-container {
+  padding: vars.$spacing-lg;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+// ===== HEADER =====
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: vars.$spacing-xl;
+  flex-wrap: wrap;
+  gap: vars.$spacing-md;
+
+  .page-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: vars.$text-primary;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+    color: vars.$text-secondary;
+    margin-top: 4px;
+  }
+}
+
+.btn-create {
+  background: linear-gradient(
+    135deg,
+    vars.$primary,
+    vars.$primary-dark
+  ) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  border-radius: vars.$radius-md !important;
+  height: 40px;
+
+  &:hover {
+    box-shadow: vars.$shadow-glow !important;
+  }
+}
+
+// ===== LOADING =====
+.loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: vars.$spacing-2xl;
+  gap: vars.$spacing-md;
+  color: vars.$text-secondary;
+  font-size: 14px;
+}
+
+// ===== GRID =====
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: vars.$spacing-lg;
+  min-width: 0;
+  align-items: start;
+
+  @media (max-width: vars.$bp-xl) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: vars.$bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ===== PROJECT CARD =====
+.project-card {
+  background: vars.$bg-secondary;
+  border: 1px solid vars.$bg-border;
+  border-radius: vars.$radius-lg;
+  overflow: hidden;
+  box-shadow: vars.$shadow-md;
+  transition: transform vars.$transition-normal,
+              box-shadow vars.$transition-normal,
+              border-color vars.$transition-normal;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: vars.$shadow-lg;
+    border-color: rgba(99, 102, 241, 0.3);
+  }
+}
+
+// Card Header
+.project-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: vars.$spacing-md;
+  padding: vars.$spacing-lg;
+
+  .project-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: vars.$radius-md;
+    background: linear-gradient(135deg, vars.$primary, vars.$accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .project-info {
+    flex: 1;
+    min-width: 0;
+
+    .project-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: vars.$text-primary;
+      margin: 0 0 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .project-desc {
+      font-size: 12px;
+      color: vars.$text-muted;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+// Stats Row
+.project-stats {
+  display: flex;
+  align-items: center;
+  padding: vars.$spacing-md vars.$spacing-lg;
+  gap: vars.$spacing-md;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+
+  .stat-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: vars.$text-primary;
+    white-space: nowrap;
+
+    &.text-danger { color: vars.$danger; }
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: vars.$text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+}
+
+.stat-divider {
+  width: 1px;
+  height: 32px;
+  background: vars.$bg-border;
+}
+
+// SDK Key Section
+.sdk-key-section {
+  padding: vars.$spacing-md;
+}
+
+.sdk-label {
+  display: flex;
+  align-items: center;
+  gap: vars.$spacing-xs;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: vars.$text-muted;
+  margin-bottom: vars.$spacing-xs;
+
+  mat-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.sdk-key-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: vars.$spacing-xs;
+  background: vars.$bg-tertiary;
+  border: 1px solid vars.$bg-border;
+  border-radius: vars.$radius-md;
+  padding: vars.$spacing-xs var(--spacing-sm, 6px);
+  min-height: 32px;
+}
+
+.sdk-key-value {
+  flex: 1;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: vars.$primary-light;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sdk-key-actions {
+  display: flex;
+  gap: 0;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.icon-btn {
+  width: 32px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0;
+  color: vars.$text-muted !important;
+
+  &:hover { color: vars.$primary-light !important; }
+
+  mat-icon { 
+    font-size: 16px !important; 
+    width: 16px !important; 
+    height: 16px !important; 
+    line-height: 16px !important;
+  }
+}
+
+// SDK Hint
+.sdk-hint {
+  padding: 0 vars.$spacing-md vars.$spacing-md;
+
+  .sdk-panel {
+    background: vars.$bg-tertiary !important;
+    border: 1px solid vars.$bg-border !important;
+    border-radius: vars.$radius-md !important;
+    box-shadow: none !important;
+
+    ::ng-deep {
+      .mat-expansion-panel-header {
+        height: 40px !important;
+        padding: 0 vars.$spacing-md;
+      }
+
+      .mat-expansion-panel-header-title {
+        display: flex;
+        align-items: center;
+        gap: vars.$spacing-xs;
+        font-size: 12px;
+        color: vars.$text-secondary;
+
+        mat-icon {
+          font-size: 16px;
+          width: 16px;
+          height: 16px;
+        }
+      }
+
+      .mat-expansion-panel-body {
+        padding: 0 !important;
+      }
+    }
+  }
+}
+
+.code-block {
+  background: vars.$bg-primary;
+  border-radius: 0 0 vars.$radius-md vars.$radius-md;
+  overflow: hidden;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: vars.$spacing-xs vars.$spacing-md;
+  background: rgba(99, 102, 241, 0.1);
+  font-size: 11px;
+  color: vars.$text-muted;
+
+  .copy-code-btn {
+    width: 24px !important;
+    height: 24px !important;
+    color: vars.$text-muted !important;
+
+    mat-icon { font-size: 14px; }
+  }
+}
+
+.code-content {
+  padding: vars.$spacing-md;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: vars.$accent-light;
+  overflow-x: auto;
+  white-space: pre;
+  margin: 0;
+  line-height: 1.7;
+}
+
+// Card Actions
+.project-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: vars.$spacing-md vars.$spacing-lg;
+  border-top: 1px solid vars.$bg-border;
+  margin-top: auto;
+
+  .action-btn {
+    border-color: vars.$bg-border;
+    color: vars.$text-secondary;
+    font-size: 13px;
+
+    &:hover {
+      border-color: vars.$primary;
+      color: vars.$primary-light;
+    }
+  }
+
+  .delete-btn {
+    color: vars.$text-muted !important;
+
+    &:hover { color: vars.$danger !important; }
+  }
+}
+
+.integration-btn {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  border-radius: 14px !important;
+
+  border: 1px solid rgba(99,102,241,0.25) !important;
+
+  background: rgba(99,102,241,0.06) !important;
+
+  color: #cbd5e1 !important;
+
+  transition: all 0.2s ease;
+
+  .rotate-icon {
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    background: rgba(99,102,241,0.14) !important;
+    border-color: rgba(99,102,241,0.5) !important;
+
+    .rotate-icon {
+      transform: rotate(45deg) scale(1.08);
+    }
+  }
+
+}
+
+.notify-recipient {
+  width: 100%;
+}
+
+.recipient-btn {
+
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 14px 18px !important;
+
+  border-radius: 14px !important;
+  margin-bottom: 1em !important;
+
+  border: 1px solid rgba(99,102,241,0.20) !important;
+
+  background: rgba(99,102,241,0.06) !important;
+
+  color: #cbd5e1 !important;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  transition: all 0.2s ease;
+
+  mat-icon {
+
+    color: #818cf8;
+
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+
+    background: rgba(99,102,241,0.14) !important;
+
+    border-color: rgba(99,102,241,0.45) !important;
+
+    transform: translateY(-1px);
+  }
+}

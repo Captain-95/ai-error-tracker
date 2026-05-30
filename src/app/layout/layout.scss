@@ -1,0 +1,42 @@
+@use 'styles/variables' as vars;
+
+.layout-wrapper {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: vars.$bg-primary;
+}
+
+.sidenav-container {
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+}
+
+.app-sidenav {
+  width: 260px;
+  background: vars.$bg-secondary !important;
+  border-right: 1px solid vars.$bg-border !important;
+  box-shadow: vars.$shadow-lg;
+}
+
+.main-content {
+  background: vars.$bg-primary;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.page-content {
+  flex: 1;
+  padding: vars.$spacing-lg;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  min-width: 0;
+
+  @media (max-width: vars.$bp-sm) {
+    padding: vars.$spacing-md;
+  }
+}

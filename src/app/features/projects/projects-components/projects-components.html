@@ -1,0 +1,163 @@
+<div class="projects-container fade-in">
+  <!-- ===== HEADER ===== -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Projects</h1>
+      <p class="page-subtitle">Manage your projects and SDK integration keys</p>
+    </div>
+    <button mat-flat-button class="btn-create" (click)="openCreateDialog()">
+      <mat-icon>add</mat-icon>
+      New Project
+    </button>
+  </div>
+
+  <!-- ===== LOADING ===== -->
+  <div class="loading-wrap" *ngIf="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading projects...</p>
+  </div>
+
+  <!-- ===== EMPTY STATE ===== -->
+  <app-empty-state
+    *ngIf="!loading && projects.length === 0"
+    icon="folder_open"
+    title="No projects yet"
+    subtitle="Create your first project to get an SDK key and start tracking errors"
+  >
+    <button mat-flat-button class="btn-create" (click)="openCreateDialog()">
+      <mat-icon>add</mat-icon>
+      Create First Project
+    </button>
+  </app-empty-state>
+
+  <!-- ===== PROJECTS GRID ===== -->
+  <div class="projects-grid" *ngIf="!loading && projects.length > 0">
+    <div
+      class="project-card fade-in-up"
+      *ngFor="let project of projects; let i = index"
+      [style.animation-delay]="i * 0.05 + 's'"
+    >
+      <!-- Card Header -->
+      <div class="project-card-header">
+        <div class="project-icon">
+          {{ project.name.charAt(0).toUpperCase() }}
+        </div>
+        <div class="project-info">
+          <h3 class="project-name">{{ project.name }}</h3>
+          <p class="project-desc">
+            {{ project.description || 'No description' }}
+          </p>
+        </div>
+        <app-badge
+          [label]="getHealthLabel(project)"
+          type="custom"
+          [color]="getHealthColor(project)"
+        >
+        </app-badge>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <!-- Stats Row -->
+      <div class="project-stats">
+        <div class="stat-item">
+          <span class="stat-value">{{ project.totalErrors }}</span>
+          <span class="stat-label">Total Errors</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-value" [class.text-danger]="project.unresolvedErrors > 0">
+            {{ project.unresolvedErrors }}
+          </span>
+          <span class="stat-label">Unresolved</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-value">
+            {{ formatCreatedDate(project.createdAt) | date: 'MMM d' }}
+          </span>
+          <span class="stat-label">Created</span>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <!-- SDK Key Section -->
+      <div class="sdk-key-section">
+        <div class="sdk-label">
+          <mat-icon>vpn_key</mat-icon>
+          <span>SDK Key</span>
+        </div>
+        <div class="sdk-key-wrap">
+          <code class="sdk-key-value">
+            {{ maskKey(project.sdkApiKey) }}
+          </code>
+          <div class="sdk-key-actions">
+            <button
+              mat-icon-button
+              class="icon-btn"
+              (click)="copyKey(project.sdkApiKey)"
+              [matTooltip]="copiedKey === project.sdkApiKey ? 'Copied!' : 'Copy key'"
+            >
+              <mat-icon>
+                {{ copiedKey === project.sdkApiKey ? 'check' : 'content_copy' }}
+              </mat-icon>
+            </button>
+            <button
+              mat-icon-button
+              class="icon-btn"
+              (click)="regenerateKey(project)"
+              matTooltip="Regenerate key"
+            >
+              <mat-icon>refresh</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SDK Usage Hint -->
+      <div class="sdk-hint">
+        
+        <div class="notify-recipient">
+          <button
+            mat-stroked-button
+            class="recipient-btn"
+            (click)="openRecipientsDialog(project)"
+            matTooltip="Manage notification recipients"
+          >
+            <mat-icon>notifications_active</mat-icon>
+            Notification Recipients
+          </button>
+        </div>
+
+        <button
+          mat-stroked-button
+          class="integration-btn"
+          (click)="openIntegrationDialog(project)"
+          matTooltip="Click to expand"
+        >
+          <mat-icon class="rotate-icon">code</mat-icon>
+
+          How to integrate
+        </button>
+      </div>
+
+      <!-- Card Actions -->
+      <div class="project-actions">
+        <button mat-stroked-button class="action-btn" (click)="viewErrors(project.id)">
+          <mat-icon>bug_report</mat-icon>
+          View Errors
+        </button>
+
+        <button
+          mat-icon-button
+          class="delete-btn"
+          (click)="deleteProject(project)"
+          matTooltip="Delete project"
+        >
+          <mat-icon>delete_outline</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

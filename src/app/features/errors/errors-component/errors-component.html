@@ -1,0 +1,283 @@
+<div class="errors-container fade-in">
+
+  <!-- ===== HEADER ===== -->
+  <div class="page-header">
+    <div class="header-left">
+      <button
+        mat-icon-button
+        class="back-btn"
+        routerLink="/projects"
+        matTooltip="Back to Projects">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div>
+        <h1 class="page-title">
+          {{ project?.name || 'Error Events' }}
+        </h1>
+        <p class="page-subtitle">
+          {{ totalElements }} total errors
+        </p>
+      </div>
+    </div>
+
+    <button
+      mat-icon-button
+      class="refresh-btn"
+      (click)="refresh()"
+      matTooltip="Refresh">
+      <mat-icon>refresh</mat-icon>
+    </button>
+  </div>
+
+  <!-- ===== FILTERS ===== -->
+  <div class="filters-bar">
+
+    <!-- Search -->
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-icon matPrefix>search</mat-icon>
+      <input
+        matInput
+        placeholder="Search errors..."
+        [(ngModel)]="searchTerm"/>
+      <button
+        *ngIf="searchTerm"
+        mat-icon-button
+        matSuffix
+        (click)="searchTerm = ''">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <!-- Status filter -->
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Status</mat-label>
+      <mat-select
+        [(ngModel)]="selectedStatus"
+        (ngModelChange)="onFilterChange()">
+        <mat-option
+          *ngFor="let s of statusOptions"
+          [value]="s.value">
+          {{ s.label }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Severity filter -->
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Severity</mat-label>
+      <mat-select
+        [(ngModel)]="selectedSeverity"
+        (ngModelChange)="onFilterChange()">
+        <mat-option
+          *ngFor="let s of severityOptions"
+          [value]="s.value">
+          {{ s.label }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Sort -->
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Sort By</mat-label>
+      <mat-select
+        [(ngModel)]="sortBy"
+        (ngModelChange)="onSortChange()">
+        <mat-option
+          *ngFor="let s of sortOptions"
+          [value]="s.value">
+          {{ s.label }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Direction -->
+    <button
+      mat-icon-button
+      class="direction-chip"
+      (click)="direction = direction === 'DESC' ? 'ASC' : 'DESC';
+               onSortChange()"
+      [matTooltip]="direction === 'DESC'
+        ? 'Newest first'
+        : 'Oldest first'">
+      <mat-icon class="direction-icon">
+        {{ direction === 'DESC' ? 'arrow_downward' : 'arrow_upward' }}
+      </mat-icon>
+    </button>
+
+  </div>
+
+  <!-- ===== TABLE ===== -->
+  <div class="table-card">
+
+    <!-- Loading -->
+    <div class="table-loading" *ngIf="loading">
+      <mat-spinner diameter="36"></mat-spinner>
+      <span>Loading errors...</span>
+    </div>
+
+    <!-- Empty state -->
+    <app-empty-state
+      *ngIf="!loading && filteredErrors.length === 0"
+      icon="check_circle"
+      title="No errors found"
+      subtitle="Your application is error-free or no errors match your filters">
+    </app-empty-state>
+
+    <!-- Table -->
+    <div class="table-wrapper" *ngIf="!loading && filteredErrors.length > 0">
+      <table mat-table [dataSource]="filteredErrors" class="errors-table">
+
+        <!-- Error Type -->
+        <ng-container matColumnDef="errorType">
+          <th mat-header-cell *matHeaderCellDef>Error</th>
+          <td mat-cell *matCellDef="let row">
+            <div class="error-cell">
+              <div class="error-type">{{ row.errorType }}</div>
+              <div class="error-message text-truncate">
+                {{ row.message }}
+              </div>
+              <div class="error-location" *ngIf="row.className">
+                <mat-icon>location_on</mat-icon>
+                {{ row.className }}
+                <span *ngIf="row.methodName">.{{ row.methodName }}</span>
+                <span *ngIf="row.lineNumber">:{{ row.lineNumber }}</span>
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Severity -->
+        <ng-container matColumnDef="severity">
+          <th mat-header-cell *matHeaderCellDef>Severity</th>
+          <td mat-cell *matCellDef="let row">
+            <app-badge [label]="row.severity" type="severity"></app-badge>
+          </td>
+        </ng-container>
+
+        <!-- Status -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let row">
+            <mat-select
+              class="status-select"
+              [ngClass]="'status-' + row.status"
+              [value]="row.status"
+              (selectionChange)="updateStatus(row, $event.value)"
+              (click)="$event.stopPropagation()"
+              panelClass="status-panel">
+              <mat-option value="NEW">New</mat-option>
+              <mat-option value="ACKNOWLEDGED">Acknowledged</mat-option>
+              <mat-option value="IN_PROGRESS">In Progress</mat-option>
+              <mat-option value="RESOLVED">Resolved</mat-option>
+              <mat-option value="IGNORED">Ignored</mat-option>
+            </mat-select>
+          </td>
+        </ng-container>
+
+        <!-- Occurrences -->
+        <ng-container matColumnDef="occurrenceCount">
+          <th mat-header-cell *matHeaderCellDef>Count</th>
+          <td mat-cell *matCellDef="let row">
+            <span class="occurrence-badge">
+              {{ row.occurrenceCount }}x
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Environment -->
+        <ng-container matColumnDef="environment">
+          <th mat-header-cell *matHeaderCellDef>Env</th>
+          <td mat-cell *matCellDef="let row">
+            <app-badge
+              [label]="row.environment || 'unknown'"
+              type="custom"
+              color="muted">
+            </app-badge>
+          </td>
+        </ng-container>
+
+        <!-- AI -->
+        <ng-container matColumnDef="aiAnalyzed">
+          <th mat-header-cell *matHeaderCellDef>AI</th>
+          <td mat-cell *matCellDef="let row">
+            <mat-icon
+              [class]="row.aiAnalyzed ? 'ai-done' : 'ai-pending'"
+              [matTooltip]="row.aiAnalyzed
+                ? 'AI analysis complete — click to view'
+                : 'Pending AI analysis'">
+              {{ row.aiAnalyzed ? 'auto_awesome' : 'hourglass_empty' }}
+            </mat-icon>
+          </td>
+        </ng-container>
+
+        <!-- First Seen -->
+        <ng-container matColumnDef="firstSeen">
+          <th mat-header-cell *matHeaderCellDef>First Seen</th>
+          <td mat-cell *matCellDef="let row">
+            <div class="date-cell">
+              <span class="date-primary">
+                {{ formatCreatedDate(row.firstSeen) | date:'MMM d, yyyy' }}
+              </span>
+              <span class="date-secondary">
+                {{ formatCreatedDate(row.firstSeen) | date:'HH:mm:ss' }}
+              </span>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Actions -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let row">
+            <div class="row-actions">
+              <button
+                mat-stroked-button
+                class="action-btn view-details-btn"
+                (click)="viewDetail(row.id); $event.stopPropagation()"
+                matTooltip="View full error details">
+                <mat-icon>open_in_new</mat-icon>
+                <span>View Details</span>
+              </button>
+              <button
+                mat-stroked-button
+                class="action-btn run-ai-btn"
+                [class.ai-disabled]="isAiAnalysisDisabled(row.id)"
+                [class.ai-analyzed]="row.aiAnalyzed"
+                [disabled]="isAiAnalysisDisabled(row.id) || row.aiAnalyzed"
+                (click)="retryAi(row, $event)"
+                [matTooltip]="isAiAnalysisDisabled(row.id)
+                  ? 'AI analysis in progress...'
+                  : (row.aiAnalyzed ? 'AI analysis complete' : 'Run AI analysis')">
+                <mat-icon>{{ row.aiAnalyzed ? 'auto_awesome' : 'psychology' }}</mat-icon>
+                <span>{{ row.aiAnalyzed ? 'Analyzed' : 'Run AI' }}</span>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr
+          mat-row
+          *matRowDef="let row; columns: displayedColumns;"
+          class="error-row"
+          [class.resolved]="row.status === 'RESOLVED'"
+          [class.critical]="row.severity === 'CRITICAL'"
+          (click)="viewDetail(row.id)">
+        </tr>
+
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <app-pagination
+      *ngIf="!loading && totalElements >= 10"
+      [totalElements]="totalElements"
+      [pageSize]="pageSize"
+      [pageIndex]="pageIndex"
+      [pageSizeOptions]="[10, 20, 50]"
+      (pageChange)="onPageChange($event)">
+    </app-pagination>
+
+  </div>
+
+</div>

@@ -1,0 +1,65 @@
+@use 'styles/variables' as vars;
+
+.confirm-dialog {
+  min-width: 380px;
+  max-width: 480px;
+  background: #1e293b !important;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  gap: vars.$spacing-md;
+  padding: vars.$spacing-lg;
+  border-radius: vars.$radius-lg vars.$radius-lg 0 0;
+
+  &.danger  { background: #1e293b !important; }
+  &.warning { background: rgba(245, 158, 11,  0.1); }
+  &.info    { background: rgba(99,  102, 241, 0.1); }
+}
+
+.dialog-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+
+  .danger  & { color: vars.$danger; }
+  .warning & { color: vars.$warning; }
+  .info    & { color: vars.$primary-light; }
+}
+
+.dialog-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: vars.$text-primary;
+  margin: 0;
+}
+
+.dialog-body {
+  padding: vars.$spacing-lg;
+
+  p {
+    color: vars.$text-secondary;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: vars.$spacing-sm;
+  padding: vars.$spacing-md vars.$spacing-lg;
+  border-top: 1px solid vars.$bg-border;
+}
+
+.btn-danger {
+  background: vars.$danger !important;
+  color: white !important;
+}
+
+.btn-primary {
+  background: vars.$primary !important;
+  color: white !important;
+}

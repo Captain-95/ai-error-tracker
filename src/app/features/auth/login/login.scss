@@ -1,0 +1,231 @@
+@use 'styles/variables' as vars;
+
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+
+  @media (max-width: vars.$bp-md) {
+    flex-direction: column;
+  }
+}
+
+// ===== LEFT PANEL =====
+.auth-left {
+  flex: 1;
+  background: linear-gradient(
+    135deg,
+    vars.$bg-secondary 0%,
+    darken(#1e293b, 4%) 100%
+  );
+  border-right: 1px solid vars.$bg-border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: vars.$spacing-2xl;
+
+  @media (max-width: vars.$bp-md) {
+    display: none;
+  }
+}
+
+.brand-content {
+  max-width: 420px;
+}
+
+.brand-logo {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, vars.$primary, vars.$accent);
+  border-radius: vars.$radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: vars.$spacing-lg;
+  box-shadow: vars.$shadow-glow;
+
+  mat-icon {
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+    color: white;
+  }
+}
+
+.brand-title {
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: vars.$spacing-md;
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  font-size: 16px;
+  color: vars.$text-secondary;
+  line-height: 1.7;
+  margin-bottom: vars.$spacing-xl;
+}
+
+.brand-features {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$spacing-md;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: vars.$spacing-md;
+
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: vars.$radius-md;
+    background: rgba(99, 102, 241, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    mat-icon {
+      color: vars.$primary-light;
+      font-size: 20px;
+    }
+  }
+
+  .feature-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    strong {
+      font-size: 14px;
+      font-weight: 600;
+      color: vars.$text-primary;
+    }
+
+    span {
+      font-size: 13px;
+      color: vars.$text-secondary;
+    }
+  }
+}
+
+// ===== RIGHT PANEL =====
+.auth-right {
+  width: 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: vars.$spacing-xl;
+  background: vars.$bg-primary;
+
+  @media (max-width: vars.$bp-md) {
+    width: 100%;
+    padding: vars.$spacing-lg;
+  }
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: vars.$spacing-xl;
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: vars.$text-primary;
+    margin-bottom: vars.$spacing-xs;
+  }
+
+  p {
+    font-size: 14px;
+    color: vars.$text-secondary;
+  }
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$spacing-sm;
+
+  .full-width {
+    width: 100%;
+  }
+
+  // Mat form field dark styling
+  ::ng-deep {
+    .mat-mdc-form-field-subscript-wrapper {
+      padding: 0 !important;
+    }
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: vars.$bg-border !important;
+    }
+    .mdc-text-field--focused {
+      .mdc-notched-outline__leading,
+      .mdc-notched-outline__notch,
+      .mdc-notched-outline__trailing {
+        border-color: vars.$primary !important;
+      }
+    }
+    .mat-mdc-form-field-icon-prefix {
+      color: vars.$text-muted;
+      padding-right: vars.$spacing-sm;
+    }
+  }
+}
+
+.submit-btn {
+  width: 100%;
+  height: 48px;
+  background: linear-gradient(
+    135deg,
+    vars.$primary,
+    vars.$primary-dark
+  ) !important;
+  color: white !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  border-radius: vars.$radius-md !important;
+  margin-top: vars.$spacing-sm;
+  transition: all vars.$transition-normal !important;
+
+  &:hover:not(:disabled) {
+    box-shadow: vars.$shadow-glow !important;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+  }
+
+  mat-spinner {
+    display: inline-block;
+  }
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: vars.$spacing-lg;
+  font-size: 14px;
+  color: vars.$text-secondary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: vars.$spacing-xs;
+
+  a {
+    color: vars.$primary-light;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

@@ -1,0 +1,108 @@
+@use 'styles/variables' as vars;
+
+.create-dialog {
+  padding: vars.$spacing-lg;
+  min-width: 440px;
+  background: #1e293b !important;
+
+  @media (max-width: vars.$bp-sm) {
+    min-width: unset;
+    padding: vars.$spacing-md;
+  }
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  gap: vars.$spacing-md;
+  margin-bottom: vars.$spacing-xl;
+
+  .header-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: vars.$radius-md;
+    background: rgba(99, 102, 241, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    mat-icon {
+      color: vars.$primary-light;
+      font-size: 26px;
+    }
+  }
+
+  .dialog-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: vars.$text-primary;
+    margin: 0 0 4px;
+  }
+
+  .dialog-subtitle {
+    font-size: 13px;
+    color: vars.$text-muted;
+    margin: 0;
+  }
+}
+
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$spacing-sm;
+
+  .full-width { width: 100%; }
+
+  ::ng-deep {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: vars.$bg-border !important;
+    }
+    .mdc-text-field--focused {
+      .mdc-notched-outline__leading,
+      .mdc-notched-outline__notch,
+      .mdc-notched-outline__trailing {
+        border-color: vars.$primary !important;
+      }
+    }
+    .mat-mdc-form-field-icon-prefix {
+      color: vars.$text-muted;
+      padding-right: vars.$spacing-sm;
+    }
+  }
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: vars.$spacing-sm;
+  margin-top: vars.$spacing-sm;
+  padding-top: vars.$spacing-md;
+  border-top: 1px solid vars.$bg-border;
+
+  button[mat-stroked-button] {
+    border-color: vars.$bg-border;
+    color: vars.$text-secondary;
+  }
+}
+
+.btn-submit {
+  background: linear-gradient(
+    135deg,
+    vars.$primary,
+    vars.$primary-dark
+  ) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  display: flex;
+  align-items: center;
+  gap: vars.$spacing-xs;
+
+  &:disabled { opacity: 0.7; }
+}
+
+.text-area {
+  resize: none !important; 
+}

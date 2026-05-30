@@ -1,0 +1,98 @@
+@use 'styles/variables' as vars;
+
+.stat-card {
+  background: vars.$bg-secondary;
+  border: 1px solid vars.$bg-border;
+  border-radius: vars.$radius-lg;
+  padding: vars.$spacing-lg;
+  box-shadow: vars.$shadow-md;
+  transition: transform vars.$transition-normal,
+              box-shadow vars.$transition-normal;
+  cursor: default;
+  animation: fadeInUp 0.4s ease forwards;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: vars.$shadow-lg;
+  }
+
+  // Color variants
+  &.primary .icon-wrap  { background: rgba(99,  102, 241, 0.15); color: vars.$primary-light; }
+  &.success .icon-wrap  { background: rgba(16,  185, 129, 0.15); color: vars.$success; }
+  &.warning .icon-wrap  { background: rgba(245, 158, 11,  0.15); color: vars.$warning; }
+  &.danger  .icon-wrap  { background: rgba(239, 68,  68,  0.15); color: vars.$danger; }
+  &.info    .icon-wrap  { background: rgba(59,  130, 246, 0.15); color: vars.$info; }
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: vars.$spacing-md;
+}
+
+.icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: vars.$radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  mat-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.trend {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: vars.$radius-full;
+
+  &.up {
+    background: rgba(16, 185, 129, 0.15);
+    color: vars.$success;
+  }
+
+  &.down {
+    background: rgba(239, 68, 68, 0.15);
+    color: vars.$danger;
+  }
+
+  mat-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.card-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: vars.$text-primary;
+  line-height: 1;
+  margin-bottom: vars.$spacing-xs;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: vars.$text-secondary;
+}
+
+.card-subtitle {
+  font-size: 12px;
+  color: vars.$text-muted;
+  margin-top: 4px;
+}
+
+// Shimmer loading
+.shimmer-icon  { width: 48px; height: 48px; border-radius: vars.$radius-md; margin-bottom: vars.$spacing-md; }
+.shimmer-value { width: 80px; height: 32px; border-radius: vars.$radius-sm; margin-bottom: vars.$spacing-sm; }
+.shimmer-title { width: 120px; height: 16px; border-radius: vars.$radius-sm; }

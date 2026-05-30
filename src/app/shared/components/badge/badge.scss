@@ -1,0 +1,77 @@
+@use 'styles/variables' as vars;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: vars.$radius-full;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+
+  .badge-icon {
+    font-size: 12px;
+    width: 12px;
+    height: 12px;
+  }
+
+  // Severity variants
+  &.severity-low {
+    background: rgba(16, 185, 129, 0.15);
+    color: vars.$severity-low;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+  &.severity-medium {
+    background: rgba(245, 158, 11, 0.15);
+    color: vars.$severity-medium;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+  &.severity-high {
+    background: rgba(249, 115, 22, 0.15);
+    color: vars.$severity-high;
+    border: 1px solid rgba(249, 115, 22, 0.3);
+  }
+  &.severity-critical {
+    background: rgba(239, 68, 68, 0.15);
+    color: vars.$severity-critical;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    animation: pulse 2s infinite;
+  }
+
+  // Status variants
+  &.status-new {
+    background: rgba(99, 102, 241, 0.15);
+    color: vars.$status-new;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+  }
+  &.status-acknowledged {
+    background: rgba(59, 130, 246, 0.15);
+    color: vars.$status-acknowledged;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+  }
+  &.status-in-progress {
+    background: rgba(245, 158, 11, 0.15);
+    color: vars.$status-in-progress;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+  &.status-resolved {
+    background: rgba(16, 185, 129, 0.15);
+    color: vars.$status-resolved;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+  &.status-ignored {
+    background: rgba(107, 114, 128, 0.15);
+    color: vars.$status-ignored;
+    border: 1px solid rgba(107, 114, 128, 0.3);
+  }
+
+  // Custom variants
+  &.custom-primary { background: rgba(99,  102, 241, 0.15); color: vars.$primary-light; border: 1px solid rgba(99, 102, 241, 0.3); }
+  &.custom-success { background: rgba(16,  185, 129, 0.15); color: vars.$success;        border: 1px solid rgba(16, 185, 129, 0.3); }
+  &.custom-warning { background: rgba(245, 158, 11,  0.15); color: vars.$warning;        border: 1px solid rgba(245, 158, 11, 0.3); }
+  &.custom-danger  { background: rgba(239, 68,  68,  0.15); color: vars.$danger;         border: 1px solid rgba(239, 68, 68, 0.3);  }
+  &.custom-info    { background: rgba(59,  130, 246, 0.15); color: vars.$info;           border: 1px solid rgba(59, 130, 246, 0.3); }
+  &.custom-muted   { background: rgba(107, 114, 128, 0.15); color: vars.$text-muted;     border: 1px solid rgba(107, 114, 128, 0.3); }
+}

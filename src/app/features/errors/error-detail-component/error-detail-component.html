@@ -1,0 +1,478 @@
+<div class="detail-container fade-in">
+
+  <!-- =========================================
+       LOADING STATE
+  ========================================== -->
+  <div class="detail-loading" *ngIf="loading">
+    <mat-spinner diameter="48"></mat-spinner>
+    <p>Loading error details...</p>
+  </div>
+
+  <!-- =========================================
+       MAIN CONTENT
+  ========================================== -->
+  <ng-container *ngIf="!loading && error">
+
+    <!-- =========================================
+         PAGE HEADER
+    ========================================== -->
+    <div class="detail-header">
+
+      <!-- Left Section -->
+      <div class="header-left">
+
+        <!-- Back Button -->
+        <button
+          mat-icon-button
+          (click)="goBack()"
+          class="back-btn">
+
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+
+        <!-- Error Title + Subtitle -->
+        <div>
+
+          <div class="error-title-row">
+
+            <h1 class="error-title">
+              {{ error.errorType }}
+            </h1>
+
+            <!-- Severity Badge -->
+            <app-badge
+              [label]="error.severity"
+              type="severity">
+            </app-badge>
+
+            <!-- Status Badge -->
+            <app-badge
+              [label]="error.status"
+              type="status">
+            </app-badge>
+
+          </div>
+
+          <!-- Error Message -->
+          <p class="error-subtitle">
+            {{ error.message }}
+          </p>
+
+        </div>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="header-actions">
+
+        <!-- Status Dropdown -->
+        <mat-form-field
+          appearance="outline"
+          class="status-field">
+
+          <mat-label>Status</mat-label>
+
+          <mat-select
+            [value]="error.status"
+            (selectionChange)="updateStatus($event.value)">
+
+            <mat-option
+              *ngFor="let s of statusOptions"
+              [value]="s.value">
+
+              {{ s.label }}
+
+            </mat-option>
+
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Retry AI Button -->
+        <button
+          mat-stroked-button
+          class="retry-btn"
+          [class.queuing]="retrying"
+          (click)="retryAi()"
+          [disabled]="retrying">
+
+          <mat-icon *ngIf="!retrying">
+            psychology
+          </mat-icon>
+
+          <span class="btn-text">
+            {{ retrying ? 'Queuing...' : 'Re-run AI' }}
+          </span>
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- =========================================
+         TOP GRID SECTION
+         LEFT  : ERROR DETAILS
+         RIGHT : AI ANALYSIS
+    ========================================== -->
+    <div class="top-grid">
+
+      <!-- =====================================
+           ERROR DETAILS CARD
+      ====================================== -->
+      <div class="detail-card">
+
+        <div class="card-title">
+          <mat-icon>info</mat-icon>
+          Error Details
+        </div>
+
+        <div class="info-grid">
+
+          <!-- Error Type -->
+          <div class="info-item">
+            <span class="info-label">Error Type</span>
+
+            <span class="info-value error-type-text">
+              {{ error.errorType }}
+            </span>
+          </div>
+
+          <!-- Environment -->
+          <div class="info-item">
+            <span class="info-label">Environment</span>
+
+            <app-badge
+              [label]="error.environment || 'unknown'"
+              type="custom"
+              color="muted">
+            </app-badge>
+          </div>
+
+          <!-- Class -->
+          <div class="info-item">
+            <span class="info-label">Class</span>
+
+            <code class="info-code">
+              {{ error.className || 'N/A' }}
+            </code>
+          </div>
+
+          <!-- Method -->
+          <div class="info-item">
+            <span class="info-label">Method</span>
+
+            <code class="info-code">
+              {{ error.methodName || 'N/A' }}
+            </code>
+          </div>
+
+          <!-- Line Number -->
+          <div class="info-item">
+            <span class="info-label">Line Number</span>
+
+            <code class="info-code">
+              {{ error.lineNumber || 'N/A' }}
+            </code>
+          </div>
+
+          <!-- Occurrence Count -->
+          <div class="info-item">
+            <span class="info-label">Occurrences</span>
+
+            <span class="info-value occurrence-value">
+              {{ error.occurrenceCount }}x
+            </span>
+          </div>
+
+          <!-- First Seen -->
+          <div class="info-item">
+            <span class="info-label">First Seen</span>
+
+            <span class="info-value">
+              {{ error.firstSeen | date:'MMM d, y HH:mm' }}
+            </span>
+          </div>
+
+          <!-- Last Seen -->
+          <div class="info-item">
+            <span class="info-label">Last Seen</span>
+
+            <span class="info-value">
+              {{ error.lastSeen | date:'MMM d, y HH:mm' }}
+            </span>
+          </div>
+
+          <!-- Resolved At -->
+          <div
+            class="info-item"
+            *ngIf="error.resolvedAt">
+
+            <span class="info-label">Resolved At</span>
+
+            <span class="info-value text-success">
+              {{ error.resolvedAt | date:'MMM d, y HH:mm' }}
+            </span>
+          </div>
+
+          <!-- Resolved By -->
+          <div
+            class="info-item"
+            *ngIf="error.resolvedBy">
+
+            <span class="info-label">Resolved By</span>
+
+            <span class="info-value">
+              {{ error.resolvedBy }}
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- =====================================
+           AI ANALYSIS SECTION
+      ====================================== -->
+      <div class="detail-right">
+
+        <!-- ===================================
+             AI ANALYSIS AVAILABLE
+        ==================================== -->
+        <div
+          class="detail-card ai-card"
+          *ngIf="error.aiSuggestion && error.aiSuggestion.explanation">
+
+          <!-- Loading Overlay -->
+          <div
+            class="ai-loading-overlay"
+            *ngIf="retrying">
+            <div class="ai-loading-content">
+              <mat-spinner diameter="40"></mat-spinner>
+              <p>Re-running AI Analysis...</p>
+            </div>
+          </div>
+
+          <!-- AI HEADER -->
+          <div class="ai-header" [class.loading]="retrying">
+
+            <div class="ai-title">
+
+              <div class="ai-icon">
+                <mat-icon>auto_awesome</mat-icon>
+              </div>
+
+              <div>
+
+                <h3>AI Analysis</h3>
+
+                <span class="ai-meta">
+                  {{ error.aiSuggestion.aiProvider }}
+                  /
+                  {{ error.aiSuggestion.aiModel }}
+                </span>
+
+              </div>
+
+            </div>
+
+            <!-- AI Badge -->
+            <app-badge
+              label="AI"
+              type="custom"
+              color="info">
+            </app-badge>
+
+          </div>
+
+          <!-- AI Content -->
+          <ng-container *ngIf="error.aiSuggestion as ai">
+
+            <!-- Explanation -->
+            <div class="ai-section">
+
+              <div class="ai-section-title">
+                <mat-icon>lightbulb</mat-icon>
+                What happened?
+              </div>
+
+              <p class="ai-text">
+                {{ ai.explanation }}
+              </p>
+
+            </div>
+
+            <mat-divider></mat-divider>
+
+            <!-- Root Cause -->
+            <div class="ai-section">
+
+              <div class="ai-section-title">
+                <mat-icon>search</mat-icon>
+                Root Cause
+              </div>
+
+              <p class="ai-text">
+                {{ ai.rootCause }}
+              </p>
+
+            </div>
+
+            <mat-divider></mat-divider>
+
+            <!-- Solution -->
+            <div class="ai-section">
+
+              <div class="ai-section-title">
+                <mat-icon>build</mat-icon>
+                How to Fix
+              </div>
+
+              <p class="ai-text">
+                {{ ai.solution }}
+              </p>
+
+            </div>
+
+            <!-- Code Example -->
+            <div
+              class="ai-section"
+              *ngIf="ai.codeExample">
+
+              <mat-divider></mat-divider>
+
+              <div class="ai-section-title">
+
+                <mat-icon>code</mat-icon>
+
+                Code Example
+
+                <!-- Copy Button -->
+                <button
+                  mat-icon-button
+                  class="copy-btn"
+                  (click)="copyToClipboard(ai.codeExample)"
+                  matTooltip="Copy code">
+
+                  <mat-icon>content_copy</mat-icon>
+
+                </button>
+
+              </div>
+
+              <!-- Large Code Block -->
+              <pre
+                class="code-example">
+{{ ai.codeExample }}
+              </pre>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="ai-footer">
+
+              <mat-icon>schedule</mat-icon>
+
+              Analyzed
+              {{ ai.createdAt | date:'MMM d, HH:mm' }}
+
+            </div>
+
+          </ng-container>
+
+        </div>
+
+        <!-- ===================================
+             AI PENDING STATE
+        ==================================== -->
+        <div
+          class="detail-card ai-pending-card"
+          *ngIf="!error.aiSuggestion || !error.aiSuggestion.explanation">
+
+          <!-- Loading Overlay -->
+          <div
+            class="ai-loading-overlay"
+            *ngIf="retrying">
+            <div class="ai-loading-content">
+              <mat-spinner diameter="40"></mat-spinner>
+              <p>Running AI Analysis...</p>
+            </div>
+          </div>
+
+          <div class="ai-pending-content" [class.loading]="retrying">
+
+            <div class="ai-pending-icon">
+              <mat-icon>hourglass_empty</mat-icon>
+            </div>
+
+            <h3>AI Analysis Pending</h3>
+
+            <p>
+              The AI is analyzing this error.
+              This usually takes 5–15 seconds.
+            </p>
+
+            <!-- Retry Button -->
+            <button
+              mat-flat-button
+              class="retry-ai-btn"
+              (click)="retryAi()"
+              [disabled]="retrying">
+
+              <mat-spinner
+                *ngIf="retrying"
+                diameter="16">
+              </mat-spinner>
+
+              <mat-icon *ngIf="!retrying">
+                psychology
+              </mat-icon>
+
+              {{ retrying ? 'Queuing...' : 'Run AI Analysis Now' }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- =========================================
+         FULL WIDTH STACK TRACE
+    ========================================== -->
+    <div
+      class="detail-card stack-card"
+      *ngIf="error.stackTrace">
+
+      <!-- Stack Trace Header -->
+      <div class="card-title">
+
+        <mat-icon>layers</mat-icon>
+
+        Stack Trace
+
+        <!-- Copy Button -->
+        <button
+          mat-icon-button
+          class="copy-btn"
+          (click)="copyToClipboard(error.stackTrace)"
+          matTooltip="Copy stack trace">
+
+          <mat-icon>content_copy</mat-icon>
+
+        </button>
+
+      </div>
+
+      <!-- Large Stack Trace -->
+      <pre
+        class="stack-trace">
+{{ error.stackTrace }}
+      </pre>
+
+    </div>
+
+  </ng-container>
+
+</div>

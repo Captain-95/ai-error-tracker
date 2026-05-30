@@ -1,0 +1,416 @@
+@use 'variables' as vars;
+
+// ==========================================
+// GOOGLE FONT IMPORT
+// ==========================================
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+// ==========================================
+// RESET & BASE
+// ==========================================
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  background-color: vars.$bg-primary;
+  color: vars.$text-primary;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+// ==========================================
+// SCROLLBAR
+// ==========================================
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: vars.$bg-secondary;
+}
+::-webkit-scrollbar-thumb {
+  background: vars.$bg-tertiary;
+  border-radius: vars.$radius-full;
+  &:hover { background: vars.$text-muted; }
+}
+
+// ==========================================
+// MATERIAL OVERRIDES
+// ==========================================
+.mat-mdc-card {
+  background-color: vars.$bg-secondary !important;
+  border: 1px solid vars.$bg-border !important;
+  border-radius: vars.$radius-lg !important;
+  box-shadow: vars.$shadow-md !important;
+}
+
+.mat-mdc-dialog-container {
+  background-color: vars.$bg-secondary !important;
+  border-radius: vars.$radius-lg !important;
+}
+
+.mat-mdc-table {
+  background-color: transparent !important;
+
+  .mat-mdc-header-row {
+    background-color: vars.$bg-tertiary !important;
+  }
+
+  .mat-mdc-row {
+    background-color: vars.$bg-secondary !important;
+    transition: background-color vars.$transition-fast;
+    &:hover {
+      background-color: vars.$bg-tertiary !important;
+    }
+  }
+
+  .mat-mdc-header-cell {
+    color: vars.$text-secondary !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .mat-mdc-cell {
+    color: vars.$text-primary !important;
+    border-bottom-color: vars.$bg-border !important;
+  }
+}
+
+.mat-mdc-paginator {
+  background-color: vars.$bg-secondary !important;
+  color: vars.$text-secondary !important;
+  border-top: 1px solid vars.$bg-border;
+}
+
+.mat-mdc-snack-bar-container {
+  border-radius: vars.$radius-md !important;
+}
+
+.mat-mdc-form-field {
+  .mdc-text-field {
+    background-color: vars.$bg-tertiary !important;
+    border-radius: vars.$radius-md !important;
+  }
+}
+
+.mat-mdc-select-panel {
+  background-color: vars.$bg-secondary !important;
+  border: 1px solid vars.$bg-border !important;
+}
+
+// ==========================================
+// UTILITY CLASSES
+// ==========================================
+
+// Text
+.text-primary   { color: vars.$text-primary !important; }
+.text-secondary { color: vars.$text-secondary !important; }
+.text-muted     { color: vars.$text-muted !important; }
+.text-success   { color: vars.$success !important; }
+.text-warning   { color: vars.$warning !important; }
+.text-danger    { color: vars.$danger !important; }
+.text-info      { color: vars.$info !important; }
+
+// Flex
+.d-flex         { display: flex !important; }
+.align-center   { align-items: center !important; }
+.justify-center { justify-content: center !important; }
+.justify-between{ justify-content: space-between !important; }
+.gap-sm         { gap: vars.$spacing-sm !important; }
+.gap-md         { gap: vars.$spacing-md !important; }
+.gap-lg         { gap: vars.$spacing-lg !important; }
+.flex-1         { flex: 1 !important; }
+
+// Spacing
+.mt-sm  { margin-top: vars.$spacing-sm !important; }
+.mt-md  { margin-top: vars.$spacing-md !important; }
+.mt-lg  { margin-top: vars.$spacing-lg !important; }
+.mb-sm  { margin-bottom: vars.$spacing-sm !important; }
+.mb-md  { margin-bottom: vars.$spacing-md !important; }
+.mb-lg  { margin-bottom: vars.$spacing-lg !important; }
+.p-md   { padding: vars.$spacing-md !important; }
+.p-lg   { padding: vars.$spacing-lg !important; }
+
+// Cursor
+.cursor-pointer { cursor: pointer !important; }
+
+// Width
+.w-100 { width: 100% !important; }
+
+// Overflow
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ==========================================
+// SEVERITY BADGE COLORS
+// ==========================================
+.severity-low      { color: vars.$severity-low; }
+.severity-medium   { color: vars.$severity-medium; }
+.severity-high     { color: vars.$severity-high; }
+.severity-critical { color: vars.$severity-critical; }
+
+// ==========================================
+// STATUS BADGE COLORS
+// ==========================================
+.status-new          { color: vars.$status-new; }
+.status-acknowledged { color: vars.$status-acknowledged; }
+.status-in-progress  { color: vars.$status-in-progress; }
+.status-resolved     { color: vars.$status-resolved; }
+.status-ignored      { color: vars.$status-ignored; }
+
+// ==========================================
+// PAGE LAYOUT
+// ==========================================
+.page-container {
+  padding: vars.$spacing-lg;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: vars.$spacing-lg;
+
+  .page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: vars.$text-primary;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+    color: vars.$text-secondary;
+    margin-top: 2px;
+  }
+}
+
+// ==========================================
+// CARD
+// ==========================================
+.app-card {
+  background: vars.$bg-secondary;
+  border: 1px solid vars.$bg-border;
+  border-radius: vars.$radius-lg;
+  padding: vars.$spacing-lg;
+  box-shadow: vars.$shadow-md;
+}
+
+// ==========================================
+// GLOW EFFECTS
+// ==========================================
+.glow-primary {
+  box-shadow: vars.$shadow-glow;
+}
+
+// ==========================================
+// GRADIENT TEXT
+// ==========================================
+.gradient-text {
+  background: linear-gradient(135deg, vars.$primary-light, vars.$accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// ==========================================
+// LOADING SHIMMER
+// ==========================================
+@keyframes shimmer {
+  0%   { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    vars.$bg-secondary 25%,
+    vars.$bg-tertiary 50%,
+    vars.$bg-secondary 75%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+  border-radius: vars.$radius-sm;
+}
+
+.mat-mdc-input-element {
+  color: vars.$text-primary !important;
+}
+
+.mat-mdc-input-element::placeholder {
+  color: vars.$input-text !important;
+}
+
+/* Selected value text */
+.mat-mdc-select-value {
+  color: vars.$input-text !important;
+}
+
+/* Dropdown options text */
+.mat-mdc-option .mdc-list-item__primary-text {
+  color: vars.$input-text !important;
+}
+
+/* Placeholder / label */
+.mat-mdc-select-placeholder {
+  color: vars.$input-text !important;
+}
+
+/* Dropdown arrow */
+.mat-mdc-select-arrow {
+  color: vars.$input-text !important;
+}
+
+/* =========================================
+   GLOBAL SNACKBAR STYLING
+========================================= */
+
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-shape: 18px;
+  --mat-snack-bar-button-color: #ffffff;
+
+  margin: 16px !important;
+}
+
+/* =========================================
+   SUCCESS SNACKBAR
+========================================= */
+
+.snack-success {
+  .mdc-snackbar__surface {
+    background: linear-gradient(
+      135deg,
+      rgba(16, 185, 129, 0.95),
+      rgba(5, 150, 105, 0.95)
+    ) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow:
+      0 10px 30px rgba(16, 185, 129, 0.35),
+      0 0 20px rgba(16, 185, 129, 0.18);
+
+    backdrop-filter: blur(12px);
+
+    border-radius: 10px !important;
+
+    padding: 14px 18px !important;
+  }
+
+  .mdc-snackbar__label {
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+  }
+
+  .mat-mdc-snack-bar-action {
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+}
+
+/* =========================================
+   ERROR SNACKBAR
+========================================= */
+
+.snack-error {
+  .mdc-snackbar__surface {
+    background: linear-gradient(
+      135deg,
+      rgba(239, 68, 68, 0.96),
+      rgba(185, 28, 28, 0.96)
+    ) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow:
+      0 10px 30px rgba(239, 68, 68, 0.35),
+      0 0 20px rgba(239, 68, 68, 0.18);
+
+    backdrop-filter: blur(12px);
+
+    border-radius: 10px !important;
+
+    padding: 14px 18px !important;
+  }
+
+  .mdc-snackbar__label {
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+  }
+
+  .mat-mdc-snack-bar-action {
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+}
+
+/* =========================================
+   WARNING SNACKBAR (optional)
+========================================= */
+
+.snack-warning {
+  .mdc-snackbar__surface {
+    background: linear-gradient(
+      135deg,
+      rgba(245, 158, 11, 0.96),
+      rgba(217, 119, 6, 0.96)
+    ) !important;
+
+    border-radius: 10px !important;
+
+    box-shadow:
+      0 10px 30px rgba(245, 158, 11, 0.35);
+
+    padding: 14px 18px !important;
+  }
+
+  .mdc-snackbar__label,
+  .mat-mdc-snack-bar-action {
+    color: white !important;
+  }
+}
+
+
+// ==========================================
+// ANIMATIONS
+// ==========================================
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+.fade-in-up { animation: fadeInUp 0.4s ease forwards; }
+.fade-in    { animation: fadeIn 0.3s ease forwards; }
+.pulse      { animation: pulse 2s infinite; }

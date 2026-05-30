@@ -1,0 +1,423 @@
+@use 'styles/variables' as vars;
+
+.errors-container {
+  padding: vars.$spacing-lg;
+  width: 100%;
+  box-sizing: border-box;
+  // height: calc(100vh - 10px);
+  // overflow-y: auto;
+}
+
+// ===== HEADER =====
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: vars.$spacing-lg;
+  gap: vars.$spacing-md;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: vars.$spacing-md;
+
+  .back-btn {
+    color: vars.$text-secondary;
+    &:hover { color: vars.$primary-light; }
+  }
+
+  .page-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: vars.$text-primary;
+    margin: 0;
+  }
+
+  .page-subtitle {
+    font-size: 13px;
+    color: vars.$text-secondary;
+    margin: 0;
+  }
+}
+
+.refresh-btn {
+  color: vars.$text-secondary !important;
+  &:hover { color: vars.$primary-light !important; }
+}
+
+// ===== FILTERS =====
+.filters-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: vars.$spacing-md;
+  margin-bottom: vars.$spacing-md;
+  flex-wrap: wrap;
+  background: vars.$bg-secondary;
+  border: 1px solid vars.$bg-border;
+  border-radius: vars.$radius-md;
+  padding: vars.$spacing-md;
+  width: 100%;
+  box-sizing: border-box;
+
+  .search-field {
+    flex: 1;
+    min-width: 240px;
+    margin-bottom: 0;
+  }
+
+  .filter-field {
+    width: 140px;
+    margin-bottom: 0;
+  }
+
+  .direction-chip {
+    height: 40px;
+    width: 40px;
+    border: 1px solid vars.$bg-border;
+    color: vars.$text-secondary;
+    border-radius: vars.$radius-md;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all vars.$transition-fast;
+
+    .direction-icon {
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    &:hover {
+      border-color: vars.$primary;
+      color: vars.$primary-light;
+      background: rgba(var(--primary-rgb), 0.08);
+    }
+  }
+}
+
+// ===== TABLE CARD =====
+.table-card {
+  background: vars.$bg-secondary;
+  border: 1px solid vars.$bg-border;
+  border-radius: vars.$radius-lg;
+  overflow: hidden;
+  box-shadow: vars.$shadow-md;
+  display: flex;
+  flex-direction: column;
+}
+
+.table-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: vars.$spacing-md;
+  padding: vars.$spacing-2xl;
+  color: vars.$text-secondary;
+  font-size: 14px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.errors-table {
+  width: 100%;
+  min-width: 900px;
+}
+
+// Error cell
+.error-cell {
+  padding: vars.$spacing-xs 0;
+  max-width: 320px;
+
+  .error-type {
+    font-size: 13px;
+    font-weight: 600;
+    color: vars.$danger;
+    margin-bottom: 2px;
+  }
+
+  .error-message {
+    font-size: 12px;
+    color: vars.$text-secondary;
+    max-width: 280px;
+    margin-bottom: 3px;
+  }
+
+  .error-location {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 11px;
+    color: vars.$text-muted;
+    font-family: 'Courier New', monospace;
+
+    mat-icon {
+      font-size: 12px;
+      width: 12px;
+      height: 12px;
+    }
+  }
+}
+
+// Status select
+.status-select {
+  font-size: 12px;
+  font-weight: 600;
+  width: 130px;
+  height: 32px;
+
+  ::ng-deep .mat-mdc-select-trigger {
+    height: 32px;
+    padding: 4px 12px;
+    display: flex;
+    align-items: center;
+    border-radius: 16px;
+    border: 2px solid;
+    background: transparent;
+    transition: all vars.$transition-fast;
+    min-height: 32px;
+  }
+
+  // Status color variants
+  &.status-NEW {
+    ::ng-deep .mat-mdc-select-trigger {
+      color: #1976d2;
+      border-color: #1976d2;
+      background: rgba(25, 118, 210, 0.08);
+    }
+  }
+
+  &.status-ACKNOWLEDGED {
+    ::ng-deep .mat-mdc-select-trigger {
+      color: #f57c00;
+      border-color: #f57c00;
+      background: rgba(245, 124, 0, 0.08);
+    }
+  }
+
+  &.status-IN_PROGRESS {
+    ::ng-deep .mat-mdc-select-trigger {
+      color: #0097a7;
+      border-color: #0097a7;
+      background: rgba(0, 151, 167, 0.08);
+    }
+  }
+
+  &.status-RESOLVED {
+    ::ng-deep .mat-mdc-select-trigger {
+      color: #388e3c;
+      border-color: #388e3c;
+      background: rgba(56, 142, 60, 0.08);
+    }
+  }
+
+  &.status-IGNORED {
+    ::ng-deep .mat-mdc-select-trigger {
+      color: #757575;
+      border-color: #757575;
+      background: rgba(117, 117, 117, 0.08);
+    }
+  }
+}
+
+// Status dropdown panel styling
+::ng-deep .status-panel {
+  .mat-mdc-option {
+    font-size: 13px !important;
+    min-height: 40px !important;
+    padding: 0 16px !important;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.04) !important;
+    }
+
+    &.mat-mdc-option-active {
+      background: rgba(0, 0, 0, 0.08) !important;
+    }
+  }
+
+  // Set minimum width for dropdown to prevent text cutoff
+  min-width: 200px !important;
+}
+
+// Occurrence badge
+.occurrence-badge {
+  display: inline-flex;
+  align-items: center;
+  background: vars.$bg-tertiary;
+  color: vars.$text-primary;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: vars.$radius-full;
+  border: 1px solid vars.$bg-border;
+}
+
+// AI icons
+.ai-done    { color: vars.$accent !important; font-size: 20px; }
+.ai-pending { color: vars.$text-muted !important; font-size: 20px; }
+
+// Date cell
+.date-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  .date-primary {
+    font-size: 12px;
+    color: vars.$text-secondary;
+  }
+
+  .date-secondary {
+    font-size: 11px;
+    color: vars.$text-muted;
+  }
+}
+
+// Row actions
+.row-actions {
+  display: flex;
+  gap: vars.$spacing-sm;
+  align-items: center;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  height: 32px;
+  border-radius: vars.$radius-md;
+  border: 1px solid vars.$bg-border;
+  color: vars.$text-secondary;
+  background: vars.$bg-tertiary;
+  transition: all vars.$transition-fast;
+  white-space: nowrap;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover:not(:disabled) {
+    color: vars.$primary-light;
+    border-color: vars.$primary;
+    background: rgba(var(--primary-rgb), 0.08);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    color: vars.$text-muted;
+
+    &:hover {
+      color: vars.$text-muted;
+      border-color: vars.$bg-border;
+      background: vars.$bg-tertiary;
+    }
+  }
+}
+
+.view-details-btn {
+  mat-icon { color: inherit; }
+}
+
+.run-ai-btn {
+  position: relative;
+
+  &.ai-disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+
+    &::after {
+      content: '🚫';
+      position: absolute;
+      right: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity vars.$transition-fast;
+    }
+
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+
+  &.ai-analyzed {
+    color: vars.$accent;
+    border-color: vars.$accent;
+    background: rgba(var(--accent-rgb), 0.08);
+
+    &:hover {
+      color: vars.$accent;
+      border-color: vars.$accent;
+    }
+  }
+}
+
+.error-row {
+  cursor: pointer;
+  transition: background vars.$transition-fast;
+
+  &.resolved {
+    opacity: 0.6;
+  }
+
+  &.critical {
+    border-left: 3px solid vars.$danger;
+  }
+}
+
+.action-icon-btn {
+  width: 28px !important;
+  height: 28px !important;
+  color: vars.$text-muted !important;
+  display: inline-flex !important;
+  visibility: visible !important;
+
+  &:hover:not(:disabled) { color: vars.$primary-light !important; }
+
+  &:disabled {
+    color: vars.$text-muted !important;
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+
+    &:hover {
+      color: vars.$text-muted !important;
+    }
+  }
+
+  mat-icon { font-size: 16px; }
+}
+
+// Override Material's default disabled button styling
+::ng-deep .action-icon-btn[disabled] {
+  opacity: 0.5 !important;
+  visibility: visible !important;
+  display: inline-flex !important;
+}
+
+.mat-mdc-cell {
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  vertical-align: middle !important;
+}
+
+.error-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-height: 6rem;
+}

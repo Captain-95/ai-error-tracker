@@ -1,0 +1,80 @@
+<div class="pagination-wrapper" *ngIf="totalElements > 0">
+
+  <!-- Left: Info + page size -->
+  <div class="pagination-info" *ngIf="showPageInfo">
+    <span class="info-text">
+      Showing <strong>{{ startItem }}</strong> –
+      <strong>{{ endItem }}</strong> of
+      <strong>{{ totalElements }}</strong>
+    </span>
+
+    <div class="page-size-selector">
+      <span class="size-label">Rows:</span>
+      <button
+        *ngFor="let size of pageSizeOptions"
+        class="size-btn"
+        [class.active]="size === pageSize"
+        (click)="changePageSize(size)">
+        {{ size }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Right: Page buttons -->
+  <div class="pagination-controls">
+
+    <!-- First -->
+    <button
+      *ngIf="showFirstLast"
+      class="page-btn nav-btn"
+      [disabled]="pageIndex === 0"
+      (click)="goToPage(0)"
+      matTooltip="First page">
+      <mat-icon>first_page</mat-icon>
+    </button>
+
+    <!-- Prev -->
+    <button
+      class="page-btn nav-btn"
+      [disabled]="pageIndex === 0"
+      (click)="prev()"
+      matTooltip="Previous page">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+
+    <!-- Page numbers -->
+    <ng-container *ngFor="let page of pages">
+      <!-- Ellipsis -->
+      <span *ngIf="isEllipsis(page)" class="ellipsis">…</span>
+
+      <!-- Page number -->
+      <button
+        *ngIf="!isEllipsis(page)"
+        class="page-btn"
+        [class.active]="page === pageIndex"
+        (click)="goToPage(page)">
+        {{ page + 1 }}
+      </button>
+    </ng-container>
+
+    <!-- Next -->
+    <button
+      class="page-btn nav-btn"
+      [disabled]="pageIndex >= totalPages - 1"
+      (click)="next()"
+      matTooltip="Next page">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+
+    <!-- Last -->
+    <button
+      *ngIf="showFirstLast"
+      class="page-btn nav-btn"
+      [disabled]="pageIndex >= totalPages - 1"
+      (click)="goToPage(totalPages - 1)"
+      matTooltip="Last page">
+      <mat-icon>last_page</mat-icon>
+    </button>
+
+  </div>
+</div>

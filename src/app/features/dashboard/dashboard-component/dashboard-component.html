@@ -1,0 +1,319 @@
+<div class="dashboard-container fade-in">
+  <!-- ===== LOADING ===== -->
+  <div class="loading-wrap" *ngIf="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading dashboard...</p>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <div class="dashboard-header" *ngIf="!loading">
+    <div>
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">Monitor and analyze errors across your projects</p>
+    </div>
+
+    <!-- Project selector -->
+    <div class="project-selector" *ngIf="!loading && projects.length > 0">
+      <mat-form-field appearance="outline" class="project-select">
+        <mat-label>Select Project</mat-label>
+        <mat-icon matPrefix>folder</mat-icon>
+        <mat-select [(value)]="selectedProject" (selectionChange)="selectProject($event.value)">
+          <mat-option *ngFor="let p of projects" [value]="p">
+            {{ p.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button
+        mat-stroked-button
+        class="view-errors-btn"
+        (click)="navigateToErrors(selectedProject!.id)"
+        *ngIf="selectedProject"
+      >
+        <mat-icon>list</mat-icon>
+        View Errors
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== NO PROJECTS STATE ===== -->
+  <app-empty-state
+    *ngIf="!loading && projects.length === 0"
+    icon="folder_open"
+    title="No projects yet"
+    subtitle="Create your first project to start tracking errors"
+  >
+    <button mat-flat-button class="btn-primary" routerLink="/projects">
+      <mat-icon>add</mat-icon>
+      Create Project
+    </button>
+  </app-empty-state>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <ng-container *ngIf="selectedProject">
+    <!-- ===== STAT CARDS ===== -->
+    <div class="stats-grid">
+      <app-stat-card
+        title="Total Errors"
+        [value]="stats?.totalErrors ?? 0"
+        icon="bug_report"
+        color="primary"
+        subtitle="All time"
+        [loading]="statsLoading"
+      >
+      </app-stat-card>
+
+      <app-stat-card
+        title="New Errors"
+        [value]="stats?.newErrors ?? 0"
+        icon="fiber_new"
+        color="danger"
+        subtitle="Unresolved"
+        [loading]="statsLoading"
+      >
+      </app-stat-card>
+
+      <app-stat-card
+        title="Resolved"
+        [value]="stats?.resolvedErrors ?? 0"
+        icon="check_circle"
+        color="success"
+        subtitle="Fixed issues"
+        [loading]="statsLoading"
+      >
+      </app-stat-card>
+
+      <app-stat-card
+        title="Critical"
+        [value]="stats?.criticalErrors ?? 0"
+        icon="priority_high"
+        color="warning"
+        subtitle="Needs attention"
+        [loading]="statsLoading"
+      >
+      </app-stat-card>
+
+      <app-stat-card
+        title="Resolution Rate"
+        [value]="(stats?.resolutionRate ?? 0) + '%'"
+        icon="insights"
+        [color]="getResolutionColor()"
+        subtitle="Overall efficiency"
+        [loading]="statsLoading"
+      >
+      </app-stat-card>
+    </div>
+
+    <!-- ===== CHARTS ROW ===== -->
+    <div class="charts-grid" *ngIf="!statsLoading && stats">
+      <!-- Line chart — error trend -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Error Trend</h3>
+            <p class="chart-subtitle">Last 7 days</p>
+          </div>
+          <app-badge label="LIVE" type="custom" color="success"> </app-badge>
+        </div>
+        <apx-chart
+          *ngIf="lineChartOptions && hasTrendData()"
+          [series]="lineChartOptions.series!"
+          [chart]="lineChartOptions.chart!"
+          [xaxis]="lineChartOptions.xaxis!"
+          [yaxis]="lineChartOptions.yaxis!"
+          [stroke]="lineChartOptions.stroke!"
+          [fill]="lineChartOptions.fill!"
+          [dataLabels]="lineChartOptions.dataLabels!"
+          [grid]="lineChartOptions.grid!"
+          [colors]="lineChartOptions.colors!"
+          [tooltip]="lineChartOptions.tooltip!"
+        >
+        </apx-chart>
+        <div class="chart-empty" *ngIf="!hasTrendData()">
+          <mat-icon>show_chart</mat-icon>
+          <span>No data yet</span>
+        </div>
+      </div>
+
+      <!-- Donut chart — by status -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">By Status</h3>
+            <p class="chart-subtitle">Error distribution</p>
+          </div>
+        </div>
+        <apx-chart
+          *ngIf="donutChartOptions && hasStatusData()"
+          [series]="donutChartOptions.series!"
+          [chart]="donutChartOptions.chart!"
+          [labels]="donutChartOptions.labels!"
+          [colors]="donutChartOptions.colors!"
+          [legend]="donutChartOptions.legend!"
+          [dataLabels]="donutChartOptions.dataLabels!"
+          [plotOptions]="donutChartOptions.plotOptions!"
+          [tooltip]="donutChartOptions.tooltip!"
+        >
+        </apx-chart>
+
+        <div class="chart-empty" *ngIf="!hasStatusData()">
+          <mat-icon>pie_chart</mat-icon>
+          <span>No data yet</span>
+        </div>
+      </div>
+
+      <!-- Bar chart — by severity -->
+      <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">By Severity</h3>
+              <p class="chart-subtitle">Severity breakdown</p>
+            </div>
+          </div>
+
+          <!-- Loading -->
+          <div class="chart-loading" *ngIf="statsLoading">
+            <mat-spinner diameter="36"></mat-spinner>
+          </div>
+
+          <!-- Chart -->
+          <apx-chart
+            *ngIf="barChartOptions && hasSeverityData()"
+            [series]="barChartOptions.series!"
+            [chart]="barChartOptions.chart!"
+            [xaxis]="barChartOptions.xaxis!"
+            [yaxis]="barChartOptions.yaxis!"
+            [colors]="barChartOptions.colors!"
+            [plotOptions]="barChartOptions.plotOptions!"
+            [dataLabels]="barChartOptions.dataLabels!"
+            [grid]="barChartOptions.grid!"
+            [tooltip]="barChartOptions.tooltip!">
+          </apx-chart>
+
+          <!-- Empty State -->
+          <div class="chart-empty" *ngIf="!hasSeverityData()">
+            <mat-icon>bar_chart</mat-icon>
+            <span>No data yet</span>
+          </div>
+
+          </div>
+        </div>
+
+    <!-- ===== TOP ERRORS TABLE ===== -->
+    <div class="top-errors-card" *ngIf="!statsLoading && stats">
+      <div class="card-header">
+        <div>
+          <h3 class="chart-title">Top Recurring Errors</h3>
+          <p class="chart-subtitle">Most frequent errors in this project</p>
+        </div>
+        <button mat-stroked-button (click)="navigateToErrors(selectedProject!.id)">
+          <mat-icon>arrow_forward</mat-icon>
+          View All
+        </button>
+      </div>
+
+      <div class="table-wrapper">
+        <table mat-table [dataSource]="stats.topErrors" class="top-errors-table">
+          <!-- Error Type -->
+          <ng-container matColumnDef="errorType">
+            <th mat-header-cell *matHeaderCellDef>Error Type</th>
+            <td mat-cell *matCellDef="let row">
+              <div class="error-type-cell">
+                <mat-icon class="error-icon">error_outline</mat-icon>
+                <div>
+                  <div class="error-name">{{ row.errorType }}</div>
+                  <div class="error-class">
+                    {{ row.className }}.{{ row.methodName }}
+                    <span *ngIf="row.lineNumber">:{{ row.lineNumber }}</span>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Severity -->
+          <ng-container matColumnDef="severity">
+            <th mat-header-cell *matHeaderCellDef>Severity</th>
+            <td mat-cell *matCellDef="let row">
+              <app-badge [label]="row.severity" type="severity"> </app-badge>
+            </td>
+          </ng-container>
+
+          <!-- Status -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let row">
+              <app-badge [label]="row.status" type="status"> </app-badge>
+            </td>
+          </ng-container>
+
+          <!-- Occurrences -->
+          <ng-container matColumnDef="occurrenceCount">
+            <th mat-header-cell *matHeaderCellDef>Occurrences</th>
+            <td mat-cell *matCellDef="let row">
+              <div class="occurrence-cell">
+                <span class="occurrence-count">
+                  {{ row.occurrenceCount }}
+                </span>
+                <div class="occurrence-bar">
+                  <div
+                    class="occurrence-fill"
+                    [style.width.%]="
+                      (row.occurrenceCount / (stats!.topErrors[0]?.occurrenceCount || 1)) * 100
+                    "
+                  ></div>
+                </div>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- AI -->
+          <ng-container matColumnDef="aiAnalyzed">
+            <th mat-header-cell *matHeaderCellDef>AI</th>
+            <td mat-cell *matCellDef="let row">
+              <mat-icon
+                [class]="row.aiAnalyzed ? 'ai-done' : 'ai-pending'"
+                [matTooltip]="row.aiAnalyzed ? 'AI analysis complete' : 'Pending AI analysis'"
+              >
+                {{ row.aiAnalyzed ? 'auto_awesome' : 'hourglass_empty' }}
+              </mat-icon>
+            </td>
+          </ng-container>
+
+          <!-- Last Seen -->
+          <ng-container matColumnDef="lastSeen">
+            <th mat-header-cell *matHeaderCellDef>Last Seen</th>
+            <td mat-cell *matCellDef="let row">
+              <span class="date-text">
+                {{ formatDate(row.lastSeen) | date:'MMM d, HH:mm' }}
+              </span>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr
+            mat-row
+            *matRowDef="let row; columns: displayedColumns"
+            class="clickable-row"
+            (click)="navigateToErrors(selectedProject!.id)"
+          ></tr>
+        </table>
+
+        <!-- Empty table state -->
+        <app-empty-state
+          *ngIf="stats.topErrors.length === 0"
+          icon="check_circle"
+          title="No errors yet"
+          subtitle="Your application is running smoothly!"
+        >
+        </app-empty-state>
+      </div>
+    </div>
+
+    <!-- ===== LOADING STATE ===== -->
+    <div class="loading-overlay" *ngIf="statsLoading">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p>Loading dashboard...</p>
+    </div>
+  </ng-container>
+</div>

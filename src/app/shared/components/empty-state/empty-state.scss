@@ -1,0 +1,43 @@
+@use 'styles/variables' as vars;
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: vars.$spacing-2xl;
+  text-align: center;
+  gap: vars.$spacing-md;
+}
+
+.empty-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: vars.$bg-tertiary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: vars.$spacing-sm;
+
+  mat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    color: vars.$text-muted;
+  }
+}
+
+.empty-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: vars.$text-primary;
+  margin: 0;
+}
+
+.empty-subtitle {
+  font-size: 14px;
+  color: vars.$text-secondary;
+  margin: 0;
+  max-width: 400px;
+}

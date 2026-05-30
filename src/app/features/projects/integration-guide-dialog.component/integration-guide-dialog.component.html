@@ -1,0 +1,54 @@
+<div class="integration-dialog">
+
+  <!-- HEADER -->
+  <div class="dialog-header">
+    <div class="header-left">
+      <div class="code-icon-wrap">
+        <mat-icon class="rotate-icon">code</mat-icon>
+      </div>
+
+      <div>
+        <h2 class="dialog-title">How to integrate</h2>
+        <p class="dialog-subtitle">
+          Send errors from any application using your SDK key
+        </p>
+      </div>
+    </div>
+
+    <button
+      mat-icon-button
+      class="close-btn"
+      (click)="close()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- BODY -->
+  <div class="dialog-body">
+
+    <div class="code-block">
+
+      <div class="code-header">
+        <span>HTTP Integration Example</span>
+
+        <button
+          mat-flat-button
+          class="copy-btn"
+          (click)="copySnippet()"
+        >
+          <mat-icon>
+            {{ copied ? 'check' : 'content_copy' }}
+          </mat-icon>
+
+          {{ copied ? 'Copied!' : 'Copy' }}
+        </button>
+      </div>
+
+      <pre class="code-content">{{ data.snippet }}</pre>
+
+    </div>
+
+  </div>
+
+</div>

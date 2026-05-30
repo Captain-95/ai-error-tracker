@@ -1,0 +1,79 @@
+@use 'styles/variables' as vars;
+
+.topbar {
+  height: 64px;
+  background: vars.$bg-secondary;
+  border-bottom: 1px solid vars.$bg-border;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 vars.$spacing-lg;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: vars.$shadow-sm;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: vars.$spacing-sm;
+
+  .menu-btn {
+    color: vars.$text-secondary;
+    &:hover { color: vars.$text-primary; }
+  }
+
+  .topbar-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: vars.$text-primary;
+  }
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: vars.$spacing-xs;
+
+  button {
+    color: vars.$text-secondary;
+    &:hover { color: vars.$text-primary; }
+  }
+}
+
+.topbar-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, vars.$primary, vars.$accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: white;
+  cursor: pointer;
+  transition: box-shadow vars.$transition-fast;
+
+  &:hover {
+    box-shadow: vars.$shadow-glow;
+  }
+}
+
+.user-menu-header {
+  padding: vars.$spacing-md;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  strong {
+    font-size: 14px;
+    color: vars.$text-primary;
+  }
+
+  small {
+    font-size: 12px;
+    color: vars.$text-muted;
+  }
+}

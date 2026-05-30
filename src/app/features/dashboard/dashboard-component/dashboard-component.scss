@@ -1,0 +1,304 @@
+@use 'styles/variables' as vars;
+
+.dashboard-container {
+  padding: vars.$spacing-lg;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+// ===== HEADER =====
+.dashboard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: vars.$spacing-xl;
+  flex-wrap: wrap;
+  gap: vars.$spacing-md;
+
+  .page-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: vars.$text-primary;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+    color: vars.$text-secondary;
+    margin-top: 4px;
+  }
+}
+
+.project-selector {
+  display: flex;
+  align-items: center;
+  gap: vars.$spacing-md;
+
+  .project-select {
+    width: 220px;
+    margin-bottom: -22px;
+  }
+
+  .view-errors-btn {
+    border-color: vars.$bg-border;
+    color: vars.$text-secondary;
+    height: 40px;
+
+    &:hover {
+      border-color: vars.$primary;
+      color: vars.$primary-light;
+    }
+  }
+}
+
+// ===== STATS GRID =====
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: vars.$spacing-md;
+  margin-bottom: vars.$spacing-xl;
+  min-width: 0;
+
+  @media (max-width: vars.$bp-xl) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: vars.$bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: vars.$bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ===== CHARTS GRID =====
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: vars.$spacing-md;
+  margin-bottom: vars.$spacing-xl;
+  min-width: 0;
+
+  @media (max-width: vars.$bp-lg) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: vars.$bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-card {
+  background: vars.$bg-secondary;
+  border: 1px solid vars.$bg-border;
+  border-radius: vars.$radius-lg;
+  padding: vars.$spacing-lg;
+  box-shadow: vars.$shadow-md;
+}
+
+.chart-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: vars.$spacing-md;
+}
+
+.chart-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: vars.$text-primary;
+  margin: 0;
+}
+
+.chart-subtitle {
+  font-size: 12px;
+  color: vars.$text-muted;
+  margin-top: 2px;
+}
+
+.chart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  gap: vars.$spacing-sm;
+  color: vars.$text-muted;
+
+  mat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    opacity: 0.5;
+  }
+}
+
+// ===== TOP ERRORS TABLE =====
+.top-errors-card {
+  background: vars.$bg-secondary;
+  border: 1px solid vars.$bg-border;
+  border-radius: vars.$radius-lg;
+  box-shadow: vars.$shadow-md;
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: vars.$spacing-lg;
+  border-bottom: 1px solid vars.$bg-border;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.top-errors-table {
+  width: 100%;
+}
+
+// Error type cell
+.error-type-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: vars.$spacing-sm;
+  padding: vars.$spacing-xs 0;
+
+  .error-icon {
+    color: vars.$danger;
+    font-size: 20px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .error-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: vars.$text-primary;
+  }
+
+  .error-class {
+    font-size: 11px;
+    color: vars.$text-muted;
+    font-family: 'Courier New', monospace;
+    margin-top: 2px;
+  }
+}
+
+// Occurrence cell
+.occurrence-cell {
+  display: flex;
+  align-items: center;
+  gap: vars.$spacing-sm;
+
+  .occurrence-count {
+    font-size: 14px;
+    font-weight: 700;
+    color: vars.$text-primary;
+    min-width: 30px;
+  }
+
+  .occurrence-bar {
+    flex: 1;
+    height: 6px;
+    background: vars.$bg-tertiary;
+    border-radius: vars.$radius-full;
+    overflow: hidden;
+    max-width: 80px;
+
+    .occurrence-fill {
+      height: 100%;
+      background: linear-gradient(90deg, vars.$primary, vars.$accent);
+      border-radius: vars.$radius-full;
+      transition: width vars.$transition-normal;
+    }
+  }
+}
+
+// AI icons
+.ai-done    { color: vars.$accent !important; font-size: 20px; }
+.ai-pending { color: vars.$text-muted !important; font-size: 20px; }
+
+.date-text {
+  font-size: 12px;
+  color: vars.$text-muted;
+}
+
+.clickable-row { cursor: pointer; }
+
+// ===== LOADING =====
+.loading-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: vars.$spacing-2xl;
+  gap: vars.$spacing-md;
+  color: vars.$text-secondary;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background: vars.$primary !important;
+  color: white !important;
+}
+
+.chart-card {
+  position: relative;
+  min-height: 420px;
+  height: 420px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+.chart-loading {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(6px);
+
+  z-index: 5;
+}
+
+.chart-empty {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  color: rgba(148, 163, 184, 0.85);
+
+  min-height: 280px;
+}
+
+.chart-empty mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+
+  opacity: 0.7;
+}
+
+.chart-card apx-chart {
+  width: 100% !important;
+  display: block;
+  flex: 1;
+}
+
+.apexcharts-canvas,
+.apexcharts-svg {
+  max-width: 100% !important;
+}
